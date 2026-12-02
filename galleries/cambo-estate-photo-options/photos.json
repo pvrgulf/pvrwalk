@@ -1,0 +1,42 @@
+{
+  "title": "About Cambo Estate: Photo options",
+  "description": "An experimental preview of photo layouts and descriptive captions for the About Cambo Estate images.",
+  "photos": [
+    {
+      "src": "../../webwalks/shared/images/cambo-estate-waterfall.jpg",
+      "title": "Woodland waterfall",
+      "alt": "Waterfall among trees at Cambo Estate, with a bridge and garden structures in view.",
+      "description": "A waterfall on a stream beneath mature trees, with a small bridge and garden structures nearby."
+    },
+    {
+      "src": "../../webwalks/shared/images/cambo-estate-garden-path.jpg",
+      "title": "Garden path in flower",
+      "alt": "Garden path winding beneath trees and flowering borders at Cambo Estate.",
+      "description": "A winding path passes beneath mature trees, bordered by green foliage and clusters of purple flowers."
+    },
+    {
+      "src": "../../webwalks/shared/images/cambo-estate-snowdrops.jpg",
+      "title": "Snowdrops in the woodland",
+      "alt": "Snowdrops carpeting the sloping woodland floor among trees at Cambo Estate.",
+      "description": "A carpet of white snowdrops grows across a sloping woodland floor among mature trees."
+    },
+    {
+      "src": "../../webwalks/shared/images/cambo-burn-cast-iron-bridge.jpg",
+      "title": "Cast-iron bridge over Cambo Burn",
+      "alt": "Cast-iron footbridge crossing Cambo Burn beneath woodland trees.",
+      "description": "A cast-iron footbridge crosses the burn, with woodland paths on either side."
+    },
+    {
+      "src": "../../webwalks/shared/images/cambo-hideaway-cabin.jpg",
+      "title": "The Hideaway",
+      "alt": "The Hideaway eco-cabin with a broad deck beside open countryside.",
+      "description": "A modern cabin with a broad deck, looking out toward open countryside."
+    },
+    {
+      "src": "../../webwalks/shared/images/cambo-bothy-cabin.jpg",
+      "title": "The Bothy",
+      "alt": "The Bothy eco-cabin set among trees at Cambo.",
+      "description": "A dark timber cabin sits among trees, with a woodland setting around it."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Cambo Estate: Photo options — Cambo Walks</title>
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+    <link rel="stylesheet" href="photo-options.css">
+</head>
+<body>
+    <main class="gallery-page">
+        <header class="gallery-header">
+            <div>
+                <p class="experiment-label">Experimental gallery</p>
+                <h1>About Cambo Estate: Photo options</h1>
+            </div>
+            <a href="../index.html" class="gallery-back">Back to Galleries</a>
+        </header>
+
+        <p class="gallery-description">Try two ways to present the six About Cambo Estate photographs. Select any image to open it in the site's existing lightbox, move through the set, and read its description.</p>
+        <p class="metadata-note">The image descriptions are starter examples. In this preview, photo names, alternative text and descriptions are kept together in <code>photos.json</code>.</p>
+
+        <div class="layout-switch" role="group" aria-label="Choose photo layout">
+            <button type="button" class="layout-button is-active" data-layout-choice="grid" aria-pressed="true">Thumbnail grid</button>
+            <button type="button" class="layout-button" data-layout-choice="story" aria-pressed="false">Photo with description</button>
+        </div>
+
+        <p id="photo-status" class="photo-status" role="status">Loading photo descriptions…</p>
+        <section id="photo-options" class="photo-options" data-layout="grid" aria-label="Cambo Estate photos"></section>
+    </main>
+    <script src="../../assets/js/lightbox.js"></script>
+    <script src="photo-options.js"></script>
+</body>
+</html>
