@@ -937,6 +937,71 @@ html {
 	}
 }
 
+
+/* About Cambo Estate shared section */
+#cambo-estate-background h3 {
+    margin: 1.35rem 0 0.55rem;
+    color: var(--walk-dark-green);
+    font-size: 1.3rem;
+}
+#cambo-estate-background .shared-title + h3 {
+    margin-top: 0;
+}
+.estate-photo-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+}
+.estate-photo-row img {
+    width: 100%;
+    height: clamp(135px, 20vw, 205px);
+    object-fit: cover;
+    border-radius: 10px;
+}
+.estate-cabin-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.estate-flow {
+    display: flow-root;
+    margin: 0.5rem 0 1rem;
+}
+.estate-flow-photo {
+    float: left;
+    width: 30%;
+    max-width: 280px;
+    height: 175px;
+    margin: 0 1.2rem 0.8rem 0;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.estate-standard-logo {
+    width: 118px;
+    height: 150px;
+    object-fit: contain;
+}
+@media (max-width: 560px) {
+    .estate-photo-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+    .estate-photo-row img {
+        height: 145px;
+    }
+    .estate-cabin-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .estate-flow-photo {
+        width: 40%;
+        height: 145px;
+        margin-right: 0.75rem;
+    }
+    .estate-standard-logo {
+        width: 86px;
+        height: 118px;
+    }
+}
+
 /* Shared-section identity marks */
 .shared-section-logo {
 	display: block;
@@ -1075,3 +1140,4 @@ body {
 		display: none !important;
 	}
 }
+
