@@ -348,6 +348,22 @@ def main_gallery_page(galleries):
         </a>
         """)
 
+    experiment_folder = GALLERY_ROOT / "cambo-estate-photo-options"
+    if experiment_folder.is_dir() and (experiment_folder / "index.html").exists():
+        cards.insert(0, """
+        <a class="gallery-card"
+           href="cambo-estate-photo-options/index.html">
+
+            <img src="../webwalks/shared/images/cambo-estate-waterfall.jpg"
+                 alt="Waterfall among trees at Cambo Estate"
+                 loading="lazy">
+
+            <span>Experimental Gallery: Photos and Collections</span>
+            <small>Try direct single-photo viewing and grouped collections with covers and descriptions.</small>
+
+        </a>
+        """)
+
     page = f"""<!doctype html>
 {GENERATED_MARKER}
 <html lang="en">
