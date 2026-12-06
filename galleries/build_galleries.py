@@ -21,6 +21,7 @@ THUMBNAIL_WIDTH = 480
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 
 GENERATED_MARKER = "<!-- CAMBO-WALKS-GENERATED-GALLERY -->"
+MAINTENANCE_INDEX = GALLERY_ROOT / "maintenance-index.json"
 
 
 # =========================================
@@ -105,6 +106,81 @@ def read_gallery_settings(folder):
         settings["cover"] = data["cover"].strip()
 
     return settings
+
+
+def default_category(folder_name):
+    name = folder_name.lower()
+    if any(word in name for word in ("spring", "summer", "autumn", "winter", "flower")):
+        return "Seasonal Gardens"
+    if any(word in name for word in ("wildlife", "bird", "animal")):
+        return "Wildlife"
+    if any(word in name for word in ("walk", "morag", "snap")):
+        return "Walks and Snapshots"
+    return "Garden Features"
+
+
+def ensure_gallery_config(folder, photos):
+    """Keep one editable gallery.json beside each gallery's photographs."""
+    path = folder / "gallery.json"
+    existed = path.exists()
+    settings = read_gallery_settings(folder)
+    if existed:
+        with path.open("r", encoding="utf-8-sig") as file:
+            data = json.load(file)
+    else:
+        data = {}
+
+    data.setdefault("title", settings["title"])
+    data.setdefault("description", settings["description"])
+    data.setdefault("category", default_category(folder.name))
+    data.setdefault("cover", photos[0].name if photos else "")
+    data.setdefault("_needsReview", not existed)
+
+    known = {}
+    for item in data.get("photos", []):
+        if isinstance(item, dict):
+            filename = item.get("file") or item.get("src")
+            if filename:
+                known[Path(filename).name] = item
+    prior_files = set(known)
+    current_files = {image.name for image in photos}
+    photos_changed = bool(existed and prior_files and prior_files != current_files)
+    is_new_gallery = not existed
+    current = []
+    new_photos = False
+    for image in photos:
+        detail = known.get(image.name)
+        image_stat = image.stat()
+        file_stamp = f"{image_stat.st_size}:{image_stat.st_mtime_ns}"
+        if detail is None:
+            title = caption_from_filename(image.name)
+            detail = {"file": image.name, "title": title, "alt": title, "description": "", "_fileStamp": file_stamp}
+            new_photos = True
+        else:
+            old_stamp = detail.get("_fileStamp")
+            if old_stamp and old_stamp != file_stamp:
+                photos_changed = True
+            detail["file"] = image.name
+            detail.setdefault("title", caption_from_filename(image.name))
+            detail.setdefault("alt", detail.get("title", image.name))
+            detail.setdefault("description", "")
+            detail["_fileStamp"] = file_stamp
+        current.append(detail)
+
+    data["photos"] = current
+    if new_photos or photos_changed:
+        data["_needsReview"] = True
+        if not is_new_gallery:
+            data["_maintenanceStatus"] = "photos-changed"
+    if is_new_gallery:
+        data["_maintenanceStatus"] = "new"
+    if photos and data.get("cover") not in {image.name for image in photos}:
+        data["cover"] = photos[0].name
+
+    with path.open("w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+    return data
 
 
 # =========================================
@@ -192,18 +268,23 @@ def update_thumbnails(folder, photos):
 # CREATE INDIVIDUAL GALLERY PAGE
 # =========================================
 
-def gallery_page(folder, photos, settings):
+def gallery_page(folder, photos, settings, gallery_data):
 
     title = settings["title"]
     description = settings["description"]
 
     cards = []
 
+    details = {item["file"]: item for item in gallery_data["photos"]}
     for photo in photos:
 
         thumbnail = Path(THUMBNAIL_FOLDER) / photo.name
 
-        caption = caption_from_filename(photo.name)
+        info = details[photo.name]
+        caption = info.get("title", caption_from_filename(photo.name))
+        photo_description = info.get("description", "")
+        alt = info.get("alt", caption)
+        lightbox_caption = caption + (" — " + photo_description if photo_description else "")
 
         original_url = relative_url(Path(photo.name))
 
@@ -213,13 +294,14 @@ def gallery_page(folder, photos, settings):
         <a class="gallery-photo zoom"
            href="{original_url}"
            data-gallery="{escape(folder.name, quote=True)}"
-           data-caption="{escape(caption, quote=True)}">
+           data-caption="{escape(lightbox_caption, quote=True)}">
 
             <img src="{thumbnail_url}"
-                 alt="{escape(caption, quote=True)}"
+                 alt="{escape(alt, quote=True)}"
                  loading="lazy">
 
             <span class="photo-caption">{escape(caption)}</span>
+            {f'<small class="photo-description">{escape(photo_description)}</small>' if photo_description else ''}
 
         </a>
         """)
@@ -305,64 +387,31 @@ def gallery_page(folder, photos, settings):
 # =========================================
 
 def main_gallery_page(galleries):
+    by_category = {}
+    for folder, photos, data in galleries:
+        by_category.setdefault(data.get("category", "Other Galleries"), []).append((folder, photos, data))
 
-    cards = []
-
-    for folder, photos, settings in galleries:
-
-        title = settings["title"]
-
-        description = settings["description"]
-
-        # Use the nominated cover photograph if valid.
-        # Otherwise retain the original first-photo behaviour.
-        cover_name = settings.get("cover", "")
-
-        cover_photo = next(
-            (photo for photo in photos if photo.name == cover_name),
-            photos[0]
-        )
-
-        thumbnail = (
-            Path(folder.name)
-            / THUMBNAIL_FOLDER
-            / cover_photo.name
-        )
-
-        description_html = (
-            f'<small>{escape(description)}</small>'
-            if description else ""
-        )
-
-        cards.append(f"""
+    sections = []
+    for category in sorted(by_category, key=natural_sort_key):
+        cards = []
+        for folder, photos, data in sorted(by_category[category], key=lambda item: natural_sort_key(item[2]["title"])):
+            cover_photo = next((photo for photo in photos if photo.name == data.get("cover")), photos[0])
+            thumbnail = Path(folder.name) / THUMBNAIL_FOLDER / cover_photo.name
+            description_html = f'<small>{escape(data.get("description", ""))}</small>' if data.get("description") else ""
+            cards.append(f"""
         <a class="gallery-card"
            href="{quote(folder.name)}/index.html">
 
             <img src="{relative_url(thumbnail)}"
-                 alt="{escape(title, quote=True)}"
+                 alt="{escape(data['title'], quote=True)}"
                  loading="lazy">
 
-            <span>{escape(title)}</span>
+            <span>{escape(data['title'])}</span>
 {description_html}
 
         </a>
         """)
-
-    experiment_folder = GALLERY_ROOT / "cambo-estate-photo-options"
-    if experiment_folder.is_dir() and (experiment_folder / "index.html").exists():
-        cards.insert(0, """
-        <a class="gallery-card"
-           href="cambo-estate-photo-options/index.html">
-
-            <img src="../webwalks/shared/images/cambo-estate-waterfall.jpg"
-                 alt="Waterfall among trees at Cambo Estate"
-                 loading="lazy">
-
-            <span>Experimental Gallery: Photos and Collections</span>
-            <small>Try direct single-photo viewing and grouped collections with covers and descriptions.</small>
-
-        </a>
-        """)
+        sections.append(f'<section aria-label="{escape(category, quote=True)}"><h2 class="gallery-category">{escape(category)}</h2><div class="gallery-list">{"".join(cards)}</div></section>')
 
     page = f"""<!doctype html>
 {GENERATED_MARKER}
@@ -384,14 +433,13 @@ def main_gallery_page(galleries):
         <header class="gallery-header">
 
             <h1>Garden Galleries</h1>
-            <a href="../home.html" class="gallery-home">&larr; HOME</a>
+            <div class="gallery-header-actions">
+                <a href="../home.html" class="gallery-home">&larr; HOME</a>
+                <a href="maintenance.html" class="gallery-home">GALLERY MAINTENANCE</a>
+            </div>
 </header>
 
-        <section class="gallery-list">
-
-            {''.join(cards) if cards else '<p>No photographs found yet.</p>'}
-
-        </section>
+        {''.join(sections) if sections else '<p>No photographs found yet.</p>'}
 
     </main>
 
@@ -452,28 +500,32 @@ def main():
             print()
             continue
 
-        settings = read_gallery_settings(folder)
-
-        # Check that a nominated cover photograph exists.
-        cover = settings.get("cover", "")
-
-        if cover and cover not in {photo.name for photo in photos}:
-            print(
-                f"  WARNING: Cover photograph '{cover}' was not found. "
-                "Using the first photograph instead."
-            )
-            settings["cover"] = ""
+        settings = ensure_gallery_config(folder, photos)
 
         print(f"  Title: {settings['title']}")
         print(f"  Photographs: {len(photos)}")
+        if settings.get("_needsReview"):
+            print("  Maintenance: details need review")
 
         update_thumbnails(folder, photos)
-
-        gallery_page(folder, photos, settings)
-
         galleries.append((folder, photos, settings))
 
         print()
+
+    for folder, photos, settings in galleries:
+        gallery_page(folder, photos, settings, settings)
+
+    maintenance_items = [{"id": folder.name, "title": settings["title"],
+                          "category": settings.get("category", "Other Galleries"),
+                          "needsReview": bool(settings.get("_needsReview", False)),
+                          "reviewStatus": settings.get("_maintenanceStatus", ""),
+                          "description": settings.get("description", ""),
+                          "photoCount": len(settings.get("photos", []))}
+                         for folder, _, settings in galleries]
+    maintenance_items.sort(key=lambda item: (not item["needsReview"], natural_sort_key(item["title"])))
+    with MAINTENANCE_INDEX.open("w", encoding="utf-8") as file:
+        json.dump({"galleries": maintenance_items}, file, ensure_ascii=False, indent=2)
+        file.write("\n")
 
     # Always rebuild the main gallery listing.
     main_gallery_page(galleries)

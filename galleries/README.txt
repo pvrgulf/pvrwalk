@@ -1,0 +1,28 @@
+GALLERY MAINTENANCE
+===================
+
+EDIT AN EXISTING GALLERY
+1. Open Garden Galleries and choose GALLERY MAINTENANCE.
+2. Choose a gallery from the list. Galleries needing attention are shown first.
+3. Change the name, category, description, cover photo or photo details.
+4. Download the gallery details file.
+5. Move the downloaded gallery.json into that gallery's folder and replace the older file.
+6. In File Explorer, double-click build-galleries.bat in this folder. It cannot be run from the website.
+7. Refresh Garden Galleries to see the changes.
+
+ADD A GALLERY
+1. In this folder, create a new folder for the gallery.
+2. Copy the photos into that new folder.
+3. In File Explorer, double-click build-galleries.bat. It creates a starter gallery.json and builds the page.
+4. Open Garden Galleries, choose GALLERY MAINTENANCE and select the new gallery at the top of the list.
+5. Edit its details, download gallery.json and replace the starter file in the new folder.
+6. In File Explorer, double-click build-galleries.bat again, then refresh Garden Galleries.
+
+ADD OR REMOVE PHOTOS
+Copy new photos into the gallery folder or remove photos from it, then run
+build-galleries.bat. New photos are added to gallery.json with suggested names
+and marked for review in Gallery Maintenance.
+
+The folder name determines the gallery's folder and web address. Use a short
+folder name with letters, numbers and hyphens. The name visitors see is a
+separate setting and can be changed in Gallery Maintenance.

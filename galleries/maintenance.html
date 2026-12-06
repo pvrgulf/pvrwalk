@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gallery Maintenance — Cambo Walks</title>
+    <link rel="stylesheet" href="gallery.css">
+    <link rel="stylesheet" href="maintenance.css">
+</head>
+<body>
+<main class="gallery-page">
+    <header class="gallery-header"><div><p class="maintenance-kicker">Garden Galleries</p><h1>Gallery Maintenance</h1></div><a href="index.html" class="gallery-back">Back to Galleries</a></header>
+    <p>To add a gallery, create a folder inside <strong>galleries</strong>, add its photos, then run <strong>build-galleries.bat</strong>. The builder creates the gallery’s details file for you. New galleries and galleries with new photos appear at the top until their details are reviewed. Choose one to edit its own file.</p>
+    <p class="maintenance-help">The page cannot save directly into your folders. After downloading <code>gallery.json</code>, use File Explorer to move it into that gallery’s folder and replace the older file. Run <strong>build-galleries.bat</strong> by double-clicking it in File Explorer; it cannot be run from the website. Then refresh Garden Galleries to see your changes. Categories added to gallery details appear in the list after you run the builder and refresh this page.</p>
+    <div class="maintenance-controls">
+        <label>Show category <select id="category-filter"><option value="">All categories</option></select></label>
+        <button type="button" id="reload-list">Refresh list</button>
+        <span id="maintenance-status" role="status"></span>
+    </div>
+    <div class="maintenance-layout">
+        <nav id="gallery-list" aria-label="Galleries to maintain"></nav>
+        <section id="gallery-editor" aria-live="polite"><p>Choose a gallery from the list.</p></section>
+    </div>
+</main>
+<script src="maintenance.js"></script>
+</body>
+</html>

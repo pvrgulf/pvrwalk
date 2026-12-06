@@ -79,6 +79,9 @@ body {
 	gap: 24px;
 }
 
+.gallery-header-actions { display:flex; align-items:center; gap:10px; }
+.gallery-category { margin: 2rem 0 1rem; color: #245b2c; font-size: 1.4rem; }
+
 .gallery-card {
 	display: flex;
 	flex-direction: column;
@@ -162,6 +165,14 @@ body {
 	text-align: center;
 }
 
+.photo-description {
+	display: block;
+	padding: 0 10px 12px;
+	color: #555;
+	font-size: 0.82rem;
+	line-height: 1.4;
+}
+
 /* =========================================
    FOOTER
    ========================================= */
@@ -189,6 +200,8 @@ body {
 		flex-direction: column;
 		gap: 10px;
 	}
+
+	.gallery-header-actions { flex-wrap:wrap; }
 
 	.gallery-list {
 		grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,0 +1,121 @@
+{
+  "galleries": [
+    {
+      "id": "garden-wildlife",
+      "title": "Garden Wildlife",
+      "category": "Wildlife",
+      "needsReview": true,
+      "reviewStatus": "photos-changed",
+      "description": "Photographs of the wildlife in Cambo Gardens.",
+      "photoCount": 4
+    },
+    {
+      "id": "garden-wildlife - Copy",
+      "title": "Garden Wildlife",
+      "category": "Wildlife",
+      "needsReview": true,
+      "reviewStatus": "photos-changed",
+      "description": "Photographs of the wildlife in Cambo Gardens.",
+      "photoCount": 4
+    },
+    {
+      "id": "morag",
+      "title": "Morag",
+      "category": "Walks and Snapshots",
+      "needsReview": true,
+      "reviewStatus": "new",
+      "description": "",
+      "photoCount": 3
+    },
+    {
+      "id": "autumn-colours",
+      "title": "Autumn Colours",
+      "category": "Seasonal Gardens",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Photographs of flowers, shrubs and plants in Cambo Gardens during Autumn.",
+      "photoCount": 3
+    },
+    {
+      "id": "cambo-den",
+      "title": "Cambo Den Snaps",
+      "category": "Garden Features",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Some of the structural features to be found in Cambo Den",
+      "photoCount": 3
+    },
+    {
+      "id": "garden-features",
+      "title": "Garden Features",
+      "category": "Garden Features",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Photographs of some of the features to be found in Cambo Gardens.",
+      "photoCount": 7
+    },
+    {
+      "id": "garden-flowers",
+      "title": "Garden Flowers",
+      "category": "Seasonal Gardens",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Photographs of flowers, shrubs and plants in Cambo Gardens throughout the seasons.",
+      "photoCount": 5
+    },
+    {
+      "id": "morag-snaps",
+      "title": "Morag's Snapshots",
+      "category": "Walks and Snapshots",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Some examples of the photographs taken by Morag during the Cambo Walking Group's monday walks.",
+      "photoCount": 4
+    },
+    {
+      "id": "sleeping-bear",
+      "title": "Sleeping Bear",
+      "category": "Garden Features",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "A sleeping bear carved from wood and included in the children's fairy walks",
+      "photoCount": 1
+    },
+    {
+      "id": "spring-flowers",
+      "title": "Spring Flowers",
+      "category": "Seasonal Gardens",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Photographs of flowers, shrubs and plants in Cambo Gardens during Spring.",
+      "photoCount": 3
+    },
+    {
+      "id": "summer-garden",
+      "title": "Summer Garden",
+      "category": "Seasonal Gardens",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Photographs of flowers, shrubs and plants in Cambo Gardens during Summer.",
+      "photoCount": 4
+    },
+    {
+      "id": "mausoleum",
+      "title": "The Mausoleum",
+      "category": "Garden Features",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Built in 1821 as the Erskine family burial chamber. Access may be unavailable during special events",
+      "photoCount": 2
+    },
+    {
+      "id": "walled-garden",
+      "title": "Walled Garden",
+      "category": "Garden Features",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Some of the many interesting features to be found in the Walled Garden",
+      "photoCount": 6
+    }
+  ]
+}

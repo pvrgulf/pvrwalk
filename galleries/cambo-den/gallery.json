@@ -1,5 +1,30 @@
 {
-    "title": "Cambo Den",
-    "description": "Some of the structural features to be found in Cambo Den",
-    "cover": "rocks-roots.jpg"
+  "title": "Cambo Den Snaps",
+  "description": "Some of the structural features to be found in Cambo Den",
+  "cover": "rocks-roots.jpg",
+  "category": "Garden Features",
+  "_needsReview": false,
+  "photos": [
+    {
+      "file": "cambo-burn-waterfall.jpg",
+      "title": "Cambo burn waterfall",
+      "alt": "Cambo burn waterfall",
+      "description": "",
+      "_fileStamp": "419259:1795291834000000000"
+    },
+    {
+      "file": "rocks-roots.jpg",
+      "title": "Rocks and Roots Exposed",
+      "alt": "Rocks roots",
+      "description": "Erosion has exposed the rock structure, and somehow, the trees are hanging on in there! :)",
+      "_fileStamp": "1406351:1795291836000000000"
+    },
+    {
+      "file": "tree-roots-01.jpg",
+      "title": "Tree roots 01",
+      "alt": "Tree roots 01",
+      "description": "",
+      "_fileStamp": "1673486:1795291836000000000"
+    }
+  ]
 }

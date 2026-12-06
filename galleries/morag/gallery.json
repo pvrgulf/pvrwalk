@@ -1,0 +1,31 @@
+{
+  "title": "Morag",
+  "description": "",
+  "category": "Walks and Snapshots",
+  "cover": "2026-11-30-03.jpeg",
+  "_needsReview": true,
+  "photos": [
+    {
+      "file": "2026-11-30-03.jpeg",
+      "title": "2026 11 30 03",
+      "alt": "2026 11 30 03",
+      "description": "",
+      "_fileStamp": "525246:1796074571402194000"
+    },
+    {
+      "file": "2026-11-30-04.jpeg",
+      "title": "2026 11 30 04",
+      "alt": "2026 11 30 04",
+      "description": "",
+      "_fileStamp": "658725:1796074591404014200"
+    },
+    {
+      "file": "2026-11-30-05.jpeg",
+      "title": "2026 11 30 05",
+      "alt": "2026 11 30 05",
+      "description": "",
+      "_fileStamp": "694079:1796074614561629700"
+    }
+  ],
+  "_maintenanceStatus": "new"
+}

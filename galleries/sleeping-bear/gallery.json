@@ -1,5 +1,16 @@
 {
-    "title": "Sleeping Bear",
-    "description": "A sleeping bear carved from wood and included in the children's fairy walks",
-    "cover": "sleeping bear.jpg"
+  "title": "Sleeping Bear",
+  "description": "A sleeping bear carved from wood and included in the children's fairy walks",
+  "cover": "sleeping bear.jpg",
+  "category": "Garden Features",
+  "_needsReview": false,
+  "photos": [
+    {
+      "file": "sleeping bear.jpg",
+      "title": "Sleeping bear",
+      "alt": "Sleeping bear",
+      "description": "",
+      "_fileStamp": "210600:1793707084000000000"
+    }
+  ]
 }
