@@ -1,33 +1,6 @@
 {
   "galleries": [
     {
-      "id": "garden-wildlife",
-      "title": "Garden Wildlife",
-      "category": "Wildlife",
-      "needsReview": true,
-      "reviewStatus": "photos-changed",
-      "description": "Photographs of the wildlife in Cambo Gardens.",
-      "photoCount": 4
-    },
-    {
-      "id": "garden-wildlife - Copy",
-      "title": "Garden Wildlife",
-      "category": "Wildlife",
-      "needsReview": true,
-      "reviewStatus": "photos-changed",
-      "description": "Photographs of the wildlife in Cambo Gardens.",
-      "photoCount": 4
-    },
-    {
-      "id": "morag",
-      "title": "Morag",
-      "category": "Walks and Snapshots",
-      "needsReview": true,
-      "reviewStatus": "new",
-      "description": "",
-      "photoCount": 3
-    },
-    {
       "id": "autumn-colours",
       "title": "Autumn Colours",
       "category": "Seasonal Gardens",
@@ -64,6 +37,15 @@
       "photoCount": 5
     },
     {
+      "id": "garden-wildlife",
+      "title": "Garden Wildlife",
+      "category": "Wildlife",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Photographs of the wildlife in Cambo Gardens.",
+      "photoCount": 4
+    },
+    {
       "id": "morag-snaps",
       "title": "Morag's Snapshots",
       "category": "Walks and Snapshots",
@@ -71,6 +53,15 @@
       "reviewStatus": "",
       "description": "Some examples of the photographs taken by Morag during the Cambo Walking Group's monday walks.",
       "photoCount": 4
+    },
+    {
+      "id": "morag",
+      "title": "New Morag Snaps",
+      "category": "Walks and Snapshots",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "A few additional snaps taken during November, 2026.",
+      "photoCount": 3
     },
     {
       "id": "sleeping-bear",

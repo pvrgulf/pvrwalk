@@ -435,7 +435,7 @@ def main_gallery_page(galleries):
             <h1>Garden Galleries</h1>
             <div class="gallery-header-actions">
                 <a href="../home.html" class="gallery-home">&larr; HOME</a>
-                <a href="maintenance.html" class="gallery-home">GALLERY MAINTENANCE</a>
+                <span id="local-maintenance-link"></span>
             </div>
 </header>
 
@@ -443,6 +443,7 @@ def main_gallery_page(galleries):
 
     </main>
 
+    <script src="maintenance-access.js"></script>
 </body>
 </html>
 """

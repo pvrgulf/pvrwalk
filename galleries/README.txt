@@ -1,6 +1,12 @@
 GALLERY MAINTENANCE
 ===================
 
+OPEN THE LOCAL WEBSITE
+In the main website folder, double-click start-local-site.bat. It opens the
+website at a local address on this computer. Gallery Maintenance appears only
+at that local address. Leave the server window open while using the site; close
+it or press Ctrl+C in that window when finished.
+
 EDIT AN EXISTING GALLERY
 1. Open Garden Galleries and choose GALLERY MAINTENANCE.
 2. Choose a gallery from the list. Galleries needing attention are shown first.
