@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Snails — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>Snails</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="Grove%20snail%20%282%29.JPEG"
+           data-gallery="snails"
+           data-caption="Grove snail (2)">
+
+            <img src="thumbnails/Grove%20snail%20%282%29.JPEG"
+                 alt="Grove snail (2)"
+                 loading="lazy">
+
+            <span class="photo-caption">Grove snail (2)</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Grove%20snail.JPEG"
+           data-gallery="snails"
+           data-caption="Grove snail">
+
+            <img src="thumbnails/Grove%20snail.JPEG"
+                 alt="Grove snail"
+                 loading="lazy">
+
+            <span class="photo-caption">Grove snail</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Snail.JPEG"
+           data-gallery="snails"
+           data-caption="Snail">
+
+            <img src="thumbnails/Snail.JPEG"
+                 alt="Snail"
+                 loading="lazy">
+
+            <span class="photo-caption">Snail</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="two%20grove%20snails.JPEG"
+           data-gallery="snails"
+           data-caption="Two grove snails">
+
+            <img src="thumbnails/two%20grove%20snails.JPEG"
+                 alt="Two grove snails"
+                 loading="lazy">
+
+            <span class="photo-caption">Two grove snails</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>

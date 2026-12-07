@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>The Ponies — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>The Ponies</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="Feeding%20time%21.JPEG"
+           data-gallery="the ponies"
+           data-caption="Feeding time!">
+
+            <img src="thumbnails/Feeding%20time%21.JPEG"
+                 alt="Feeding time!"
+                 loading="lazy">
+
+            <span class="photo-caption">Feeding time!</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Ponies.JPEG"
+           data-gallery="the ponies"
+           data-caption="Ponies">
+
+            <img src="thumbnails/Ponies.JPEG"
+                 alt="Ponies"
+                 loading="lazy">
+
+            <span class="photo-caption">Ponies</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Ponies.jpg"
+           data-gallery="the ponies"
+           data-caption="Ponies">
+
+            <img src="thumbnails/Ponies.jpg"
+                 alt="Ponies"
+                 loading="lazy">
+
+            <span class="photo-caption">Ponies</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Pony.JPEG"
+           data-gallery="the ponies"
+           data-caption="Pony">
+
+            <img src="thumbnails/Pony.JPEG"
+                 alt="Pony"
+                 loading="lazy">
+
+            <span class="photo-caption">Pony</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>

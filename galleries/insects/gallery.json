@@ -1,0 +1,80 @@
+{
+  "title": "Insects",
+  "description": "",
+  "category": "Garden Features",
+  "cover": "Buff-tailed bumblebee on sunflower.jpg",
+  "_needsReview": true,
+  "photos": [
+    {
+      "file": "Buff-tailed bumblebee on sunflower.jpg",
+      "title": "Buff tailed bumblebee on sunflower",
+      "alt": "Buff tailed bumblebee on sunflower",
+      "description": "",
+      "_fileStamp": "711328:1796251608000000000"
+    },
+    {
+      "file": "European Hoverfly (2).jpg",
+      "title": "European hoverfly (2)",
+      "alt": "European hoverfly (2)",
+      "description": "",
+      "_fileStamp": "192886:1796251610000000000"
+    },
+    {
+      "file": "European Hoverfly.jpg",
+      "title": "European hoverfly",
+      "alt": "European hoverfly",
+      "description": "",
+      "_fileStamp": "179142:1796251614000000000"
+    },
+    {
+      "file": "Holarctic Hoverfly.JPEG",
+      "title": "Holarctic hoverfly",
+      "alt": "Holarctic hoverfly",
+      "description": "",
+      "_fileStamp": "60146:1796251608000000000"
+    },
+    {
+      "file": "Marmalade Hoverfly on North Ammerican Coneflower.JPEG",
+      "title": "Marmalade hoverfly on north ammerican coneflower",
+      "alt": "Marmalade hoverfly on north ammerican coneflower",
+      "description": "",
+      "_fileStamp": "607723:1796251608000000000"
+    },
+    {
+      "file": "Red Damselfly.jpg",
+      "title": "Red damselfly",
+      "alt": "Red damselfly",
+      "description": "",
+      "_fileStamp": "373639:1796251606000000000"
+    },
+    {
+      "file": "Soldier beetle (2).JPEG",
+      "title": "Soldier beetle (2)",
+      "alt": "Soldier beetle (2)",
+      "description": "",
+      "_fileStamp": "660054:1796251614000000000"
+    },
+    {
+      "file": "Soldier beetle (3).JPEG",
+      "title": "Soldier beetle (3)",
+      "alt": "Soldier beetle (3)",
+      "description": "",
+      "_fileStamp": "633994:1796251614000000000"
+    },
+    {
+      "file": "Soldier beetle.JPEG",
+      "title": "Soldier beetle",
+      "alt": "Soldier beetle",
+      "description": "",
+      "_fileStamp": "615955:1796251614000000000"
+    },
+    {
+      "file": "Spiders' web.jpg",
+      "title": "Spiders' web",
+      "alt": "Spiders' web",
+      "description": "",
+      "_fileStamp": "290242:1796251602000000000"
+    }
+  ],
+  "_maintenanceStatus": "new"
+}

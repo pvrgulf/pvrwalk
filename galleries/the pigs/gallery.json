@@ -1,0 +1,73 @@
+{
+  "title": "The Pigs",
+  "description": "",
+  "category": "Garden Features",
+  "cover": "Cute Pigs!.jpg",
+  "_needsReview": true,
+  "photos": [
+    {
+      "file": "Cute Pigs!.jpg",
+      "title": "Cute pigs!",
+      "alt": "Cute pigs!",
+      "description": "",
+      "_fileStamp": "675595:1796251604000000000"
+    },
+    {
+      "file": "Happy pigs!.jpg",
+      "title": "Happy pigs!",
+      "alt": "Happy pigs!",
+      "description": "",
+      "_fileStamp": "465033:1796251616000000000"
+    },
+    {
+      "file": "Having a snooze!.JPEG",
+      "title": "Having a snooze!",
+      "alt": "Having a snooze!",
+      "description": "",
+      "_fileStamp": "1043703:1796251602000000000"
+    },
+    {
+      "file": "Pals!.JPEG",
+      "title": "Pals!",
+      "alt": "Pals!",
+      "description": "",
+      "_fileStamp": "2064686:1796251602000000000"
+    },
+    {
+      "file": "Piglets & Mum.jpg",
+      "title": "Piglets & mum",
+      "alt": "Piglets & mum",
+      "description": "",
+      "_fileStamp": "229249:1796251614000000000"
+    },
+    {
+      "file": "Pigs (2).JPEG",
+      "title": "Pigs (2)",
+      "alt": "Pigs (2)",
+      "description": "",
+      "_fileStamp": "2077896:1796251606000000000"
+    },
+    {
+      "file": "Pigs (3).JPEG",
+      "title": "Pigs (3)",
+      "alt": "Pigs (3)",
+      "description": "",
+      "_fileStamp": "2172452:1796251606000000000"
+    },
+    {
+      "file": "Pigs (4).JPEG",
+      "title": "Pigs (4)",
+      "alt": "Pigs (4)",
+      "description": "",
+      "_fileStamp": "2493580:1796251604000000000"
+    },
+    {
+      "file": "Pigs.JPEG",
+      "title": "Pigs",
+      "alt": "Pigs",
+      "description": "",
+      "_fileStamp": "1992626:1796251604000000000"
+    }
+  ],
+  "_maintenanceStatus": "new"
+}

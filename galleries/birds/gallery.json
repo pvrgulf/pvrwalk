@@ -1,0 +1,45 @@
+{
+  "title": "Birds",
+  "description": "",
+  "category": "Wildlife",
+  "cover": "Grey Herons.JPEG",
+  "_needsReview": true,
+  "photos": [
+    {
+      "file": "Grey Herons.JPEG",
+      "title": "Grey herons",
+      "alt": "Grey herons",
+      "description": "",
+      "_fileStamp": "1041192:1796251610000000000"
+    },
+    {
+      "file": "Robin (2).JPEG",
+      "title": "Robin (2)",
+      "alt": "Robin (2)",
+      "description": "",
+      "_fileStamp": "944649:1796251610000000000"
+    },
+    {
+      "file": "Robin.JPEG",
+      "title": "Robin",
+      "alt": "Robin",
+      "description": "",
+      "_fileStamp": "1203860:1796251604000000000"
+    },
+    {
+      "file": "Robin.jpg",
+      "title": "Robin",
+      "alt": "Robin",
+      "description": "",
+      "_fileStamp": "383435:1796251610000000000"
+    },
+    {
+      "file": "Swallow nest.JPEG",
+      "title": "Swallow nest",
+      "alt": "Swallow nest",
+      "description": "",
+      "_fileStamp": "50676:1796251602000000000"
+    }
+  ],
+  "_maintenanceStatus": "new"
+}

@@ -1,0 +1,203 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Insects — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>Insects</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="Buff-tailed%20bumblebee%20on%20sunflower.jpg"
+           data-gallery="insects"
+           data-caption="Buff tailed bumblebee on sunflower">
+
+            <img src="thumbnails/Buff-tailed%20bumblebee%20on%20sunflower.jpg"
+                 alt="Buff tailed bumblebee on sunflower"
+                 loading="lazy">
+
+            <span class="photo-caption">Buff tailed bumblebee on sunflower</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="European%20Hoverfly%20%282%29.jpg"
+           data-gallery="insects"
+           data-caption="European hoverfly (2)">
+
+            <img src="thumbnails/European%20Hoverfly%20%282%29.jpg"
+                 alt="European hoverfly (2)"
+                 loading="lazy">
+
+            <span class="photo-caption">European hoverfly (2)</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="European%20Hoverfly.jpg"
+           data-gallery="insects"
+           data-caption="European hoverfly">
+
+            <img src="thumbnails/European%20Hoverfly.jpg"
+                 alt="European hoverfly"
+                 loading="lazy">
+
+            <span class="photo-caption">European hoverfly</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Holarctic%20Hoverfly.JPEG"
+           data-gallery="insects"
+           data-caption="Holarctic hoverfly">
+
+            <img src="thumbnails/Holarctic%20Hoverfly.JPEG"
+                 alt="Holarctic hoverfly"
+                 loading="lazy">
+
+            <span class="photo-caption">Holarctic hoverfly</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Marmalade%20Hoverfly%20on%20North%20Ammerican%20Coneflower.JPEG"
+           data-gallery="insects"
+           data-caption="Marmalade hoverfly on north ammerican coneflower">
+
+            <img src="thumbnails/Marmalade%20Hoverfly%20on%20North%20Ammerican%20Coneflower.JPEG"
+                 alt="Marmalade hoverfly on north ammerican coneflower"
+                 loading="lazy">
+
+            <span class="photo-caption">Marmalade hoverfly on north ammerican coneflower</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Red%20Damselfly.jpg"
+           data-gallery="insects"
+           data-caption="Red damselfly">
+
+            <img src="thumbnails/Red%20Damselfly.jpg"
+                 alt="Red damselfly"
+                 loading="lazy">
+
+            <span class="photo-caption">Red damselfly</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Soldier%20beetle%20%282%29.JPEG"
+           data-gallery="insects"
+           data-caption="Soldier beetle (2)">
+
+            <img src="thumbnails/Soldier%20beetle%20%282%29.JPEG"
+                 alt="Soldier beetle (2)"
+                 loading="lazy">
+
+            <span class="photo-caption">Soldier beetle (2)</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Soldier%20beetle%20%283%29.JPEG"
+           data-gallery="insects"
+           data-caption="Soldier beetle (3)">
+
+            <img src="thumbnails/Soldier%20beetle%20%283%29.JPEG"
+                 alt="Soldier beetle (3)"
+                 loading="lazy">
+
+            <span class="photo-caption">Soldier beetle (3)</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Soldier%20beetle.JPEG"
+           data-gallery="insects"
+           data-caption="Soldier beetle">
+
+            <img src="thumbnails/Soldier%20beetle.JPEG"
+                 alt="Soldier beetle"
+                 loading="lazy">
+
+            <span class="photo-caption">Soldier beetle</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Spiders%27%20web.jpg"
+           data-gallery="insects"
+           data-caption="Spiders&#x27; web">
+
+            <img src="thumbnails/Spiders%27%20web.jpg"
+                 alt="Spiders&#x27; web"
+                 loading="lazy">
+
+            <span class="photo-caption">Spiders&#x27; web</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>

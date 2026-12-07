@@ -1,0 +1,38 @@
+{
+  "title": "Snails",
+  "description": "",
+  "category": "Garden Features",
+  "cover": "Grove snail (2).JPEG",
+  "_needsReview": true,
+  "photos": [
+    {
+      "file": "Grove snail (2).JPEG",
+      "title": "Grove snail (2)",
+      "alt": "Grove snail (2)",
+      "description": "",
+      "_fileStamp": "885548:1796251602000000000"
+    },
+    {
+      "file": "Grove snail.JPEG",
+      "title": "Grove snail",
+      "alt": "Grove snail",
+      "description": "",
+      "_fileStamp": "901691:1796251604000000000"
+    },
+    {
+      "file": "Snail.JPEG",
+      "title": "Snail",
+      "alt": "Snail",
+      "description": "",
+      "_fileStamp": "1343344:1796251602000000000"
+    },
+    {
+      "file": "two grove snails.JPEG",
+      "title": "Two grove snails",
+      "alt": "Two grove snails",
+      "description": "",
+      "_fileStamp": "580036:1796251604000000000"
+    }
+  ],
+  "_maintenanceStatus": "new"
+}

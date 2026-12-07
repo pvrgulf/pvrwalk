@@ -1,0 +1,38 @@
+{
+  "title": "The Ponies",
+  "description": "",
+  "category": "Garden Features",
+  "cover": "Feeding time!.JPEG",
+  "_needsReview": true,
+  "photos": [
+    {
+      "file": "Feeding time!.JPEG",
+      "title": "Feeding time!",
+      "alt": "Feeding time!",
+      "description": "",
+      "_fileStamp": "1879863:1796251602000000000"
+    },
+    {
+      "file": "Ponies.JPEG",
+      "title": "Ponies",
+      "alt": "Ponies",
+      "description": "",
+      "_fileStamp": "861507:1796251606000000000"
+    },
+    {
+      "file": "Ponies.jpg",
+      "title": "Ponies",
+      "alt": "Ponies",
+      "description": "",
+      "_fileStamp": "649655:1796251604000000000"
+    },
+    {
+      "file": "Pony.JPEG",
+      "title": "Pony",
+      "alt": "Pony",
+      "description": "",
+      "_fileStamp": "1007661:1796251606000000000"
+    }
+  ],
+  "_maintenanceStatus": "new"
+}

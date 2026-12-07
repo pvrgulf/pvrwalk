@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Birds — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>Birds</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="Grey%20Herons.JPEG"
+           data-gallery="birds"
+           data-caption="Grey herons">
+
+            <img src="thumbnails/Grey%20Herons.JPEG"
+                 alt="Grey herons"
+                 loading="lazy">
+
+            <span class="photo-caption">Grey herons</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Robin%20%282%29.JPEG"
+           data-gallery="birds"
+           data-caption="Robin (2)">
+
+            <img src="thumbnails/Robin%20%282%29.JPEG"
+                 alt="Robin (2)"
+                 loading="lazy">
+
+            <span class="photo-caption">Robin (2)</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Robin.JPEG"
+           data-gallery="birds"
+           data-caption="Robin">
+
+            <img src="thumbnails/Robin.JPEG"
+                 alt="Robin"
+                 loading="lazy">
+
+            <span class="photo-caption">Robin</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Robin.jpg"
+           data-gallery="birds"
+           data-caption="Robin">
+
+            <img src="thumbnails/Robin.jpg"
+                 alt="Robin"
+                 loading="lazy">
+
+            <span class="photo-caption">Robin</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Swallow%20nest.JPEG"
+           data-gallery="birds"
+           data-caption="Swallow nest">
+
+            <img src="thumbnails/Swallow%20nest.JPEG"
+                 alt="Swallow nest"
+                 loading="lazy">
+
+            <span class="photo-caption">Swallow nest</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>
