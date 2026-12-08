@@ -1,0 +1,86 @@
+{
+  "title": "Estate Buildings",
+  "description": "The buildings that mark the past and the present of the Cambo Estate.",
+  "category": "Garden Features",
+  "cover": "Cambo House.jpg",
+  "_needsReview": false,
+  "photos": [
+    {
+      "file": "Cambo House.jpg",
+      "title": "Cambo house",
+      "alt": "Cambo house",
+      "description": "",
+      "_fileStamp": "54860:1794992692000000000"
+    },
+    {
+      "file": "Coachouse.png",
+      "title": "Coachouse",
+      "alt": "Coachouse",
+      "description": "",
+      "_fileStamp": "149108:1788990654000000000"
+    },
+    {
+      "file": "Curling Hut.JPEG",
+      "title": "Curling hut",
+      "alt": "Curling hut",
+      "description": "",
+      "_fileStamp": "1835114:1794472730000000000"
+    },
+    {
+      "file": "Gas works.jpeg",
+      "title": "Gas works",
+      "alt": "Gas works",
+      "description": "",
+      "_fileStamp": "2401331:1794472418000000000"
+    },
+    {
+      "file": "Ice House.jpg",
+      "title": "Ice house",
+      "alt": "Ice house",
+      "description": "",
+      "_fileStamp": "345571:1789112356000000000"
+    },
+    {
+      "file": "Japanese tea house - 2.jpg",
+      "title": "Japanese tea house 2",
+      "alt": "Japanese tea house 2",
+      "description": "",
+      "_fileStamp": "107335:1793790388000000000"
+    },
+    {
+      "file": "Kingsbarns Clubhouse.jpeg",
+      "title": "Kingsbarns clubhouse",
+      "alt": "Kingsbarns clubhouse",
+      "description": "",
+      "_fileStamp": "551009:1794472640000000000"
+    },
+    {
+      "file": "Mausoleum-2.jpg",
+      "title": "Mausoleum 2",
+      "alt": "Mausoleum 2",
+      "description": "",
+      "_fileStamp": "146257:1793320684000000000"
+    },
+    {
+      "file": "Mausoleum.jpg",
+      "title": "Mausoleum",
+      "alt": "Mausoleum",
+      "description": "",
+      "_fileStamp": "163591:1793320216000000000"
+    },
+    {
+      "file": "The Bothy.jpg",
+      "title": "The bothy",
+      "alt": "The bothy",
+      "description": "",
+      "_fileStamp": "108357:1793706480000000000"
+    },
+    {
+      "file": "The Hideaway.jpg",
+      "title": "The hideaway",
+      "alt": "The hideaway",
+      "description": "",
+      "_fileStamp": "144186:1793706340000000000"
+    }
+  ]
+}

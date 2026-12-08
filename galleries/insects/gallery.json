@@ -1,9 +1,9 @@
 {
   "title": "Insects",
-  "description": "",
-  "category": "Garden Features",
-  "cover": "Buff-tailed bumblebee on sunflower.jpg",
-  "_needsReview": true,
+  "description": "Some of the millions of insects spotted in the gardens",
+  "category": "Wildlife",
+  "cover": "Marmalade Hoverfly on North Ammerican Coneflower.JPEG",
+  "_needsReview": false,
   "photos": [
     {
       "file": "Buff-tailed bumblebee on sunflower.jpg",
@@ -75,6 +75,5 @@
       "description": "",
       "_fileStamp": "290242:1796251602000000000"
     }
-  ],
-  "_maintenanceStatus": "new"
+  ]
 }

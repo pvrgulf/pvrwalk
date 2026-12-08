@@ -1,0 +1,217 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Estate Buildings — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>Estate Buildings</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        <p class="gallery-description">The buildings that mark the past and the present of the Cambo Estate.</p>
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="Cambo%20House.jpg"
+           data-gallery="estate buildings"
+           data-caption="Cambo house">
+
+            <img src="thumbnails/Cambo%20House.jpg"
+                 alt="Cambo house"
+                 loading="lazy">
+
+            <span class="photo-caption">Cambo house</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Coachouse.png"
+           data-gallery="estate buildings"
+           data-caption="Coachouse">
+
+            <img src="thumbnails/Coachouse.png"
+                 alt="Coachouse"
+                 loading="lazy">
+
+            <span class="photo-caption">Coachouse</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Curling%20Hut.JPEG"
+           data-gallery="estate buildings"
+           data-caption="Curling hut">
+
+            <img src="thumbnails/Curling%20Hut.JPEG"
+                 alt="Curling hut"
+                 loading="lazy">
+
+            <span class="photo-caption">Curling hut</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Gas%20works.jpeg"
+           data-gallery="estate buildings"
+           data-caption="Gas works">
+
+            <img src="thumbnails/Gas%20works.jpeg"
+                 alt="Gas works"
+                 loading="lazy">
+
+            <span class="photo-caption">Gas works</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Ice%20House.jpg"
+           data-gallery="estate buildings"
+           data-caption="Ice house">
+
+            <img src="thumbnails/Ice%20House.jpg"
+                 alt="Ice house"
+                 loading="lazy">
+
+            <span class="photo-caption">Ice house</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Japanese%20tea%20house%20-%202.jpg"
+           data-gallery="estate buildings"
+           data-caption="Japanese tea house 2">
+
+            <img src="thumbnails/Japanese%20tea%20house%20-%202.jpg"
+                 alt="Japanese tea house 2"
+                 loading="lazy">
+
+            <span class="photo-caption">Japanese tea house 2</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Kingsbarns%20Clubhouse.jpeg"
+           data-gallery="estate buildings"
+           data-caption="Kingsbarns clubhouse">
+
+            <img src="thumbnails/Kingsbarns%20Clubhouse.jpeg"
+                 alt="Kingsbarns clubhouse"
+                 loading="lazy">
+
+            <span class="photo-caption">Kingsbarns clubhouse</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Mausoleum-2.jpg"
+           data-gallery="estate buildings"
+           data-caption="Mausoleum 2">
+
+            <img src="thumbnails/Mausoleum-2.jpg"
+                 alt="Mausoleum 2"
+                 loading="lazy">
+
+            <span class="photo-caption">Mausoleum 2</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Mausoleum.jpg"
+           data-gallery="estate buildings"
+           data-caption="Mausoleum">
+
+            <img src="thumbnails/Mausoleum.jpg"
+                 alt="Mausoleum"
+                 loading="lazy">
+
+            <span class="photo-caption">Mausoleum</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="The%20Bothy.jpg"
+           data-gallery="estate buildings"
+           data-caption="The bothy">
+
+            <img src="thumbnails/The%20Bothy.jpg"
+                 alt="The bothy"
+                 loading="lazy">
+
+            <span class="photo-caption">The bothy</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="The%20Hideaway.jpg"
+           data-gallery="estate buildings"
+           data-caption="The hideaway">
+
+            <img src="thumbnails/The%20Hideaway.jpg"
+                 alt="The hideaway"
+                 loading="lazy">
+
+            <span class="photo-caption">The hideaway</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>

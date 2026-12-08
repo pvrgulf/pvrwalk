@@ -1,0 +1,30 @@
+{
+  "title": "Snowdrops",
+  "description": "Cambo Gardens are particularly famous for their snowdrops, and stage the \"Snowdrop Festival\" each year.",
+  "category": "Plant Life",
+  "cover": "IMG_8373.JPEG",
+  "_needsReview": false,
+  "photos": [
+    {
+      "file": "d78959ed-9535-4945-8953-489e11e2daec.jpg",
+      "title": "D78959ed 9535 4945 8953 489e11e2daec",
+      "alt": "D78959ed 9535 4945 8953 489e11e2daec",
+      "description": "",
+      "_fileStamp": "354759:1796290134000000000"
+    },
+    {
+      "file": "IMG_8370.JPEG",
+      "title": "Img 8370",
+      "alt": "Img 8370",
+      "description": "",
+      "_fileStamp": "1493399:1796290160000000000"
+    },
+    {
+      "file": "IMG_8373.JPEG",
+      "title": "Img 8373",
+      "alt": "Img 8373",
+      "description": "",
+      "_fileStamp": "456214:1796290158000000000"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Interesting Trees — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>Interesting Trees</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        <p class="gallery-description">The trees in the gardens, and in the Cambo Den in particular, have survived for hundreds of years.</p>
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="37940936-32dd-41d4-b05e-21316742b633.jpg"
+           data-gallery="interesting trees"
+           data-caption="37940936 32dd 41d4 b05e 21316742b633">
+
+            <img src="thumbnails/37940936-32dd-41d4-b05e-21316742b633.jpg"
+                 alt="37940936 32dd 41d4 b05e 21316742b633"
+                 loading="lazy">
+
+            <span class="photo-caption">37940936 32dd 41d4 b05e 21316742b633</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="IMG_0677.JPEG"
+           data-gallery="interesting trees"
+           data-caption="Img 0677">
+
+            <img src="thumbnails/IMG_0677.JPEG"
+                 alt="Img 0677"
+                 loading="lazy">
+
+            <span class="photo-caption">Img 0677</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="IMG_2803.JPEG"
+           data-gallery="interesting trees"
+           data-caption="Img 2803">
+
+            <img src="thumbnails/IMG_2803.JPEG"
+                 alt="Img 2803"
+                 loading="lazy">
+
+            <span class="photo-caption">Img 2803</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="IMG_2804.JPEG"
+           data-gallery="interesting trees"
+           data-caption="Img 2804">
+
+            <img src="thumbnails/IMG_2804.JPEG"
+                 alt="Img 2804"
+                 loading="lazy">
+
+            <span class="photo-caption">Img 2804</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="IMG_3145.JPEG"
+           data-gallery="interesting trees"
+           data-caption="Img 3145">
+
+            <img src="thumbnails/IMG_3145.JPEG"
+                 alt="Img 3145"
+                 loading="lazy">
+
+            <span class="photo-caption">Img 3145</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="rocks-roots.jpg"
+           data-gallery="interesting trees"
+           data-caption="Rocks roots">
+
+            <img src="thumbnails/rocks-roots.jpg"
+                 alt="Rocks roots"
+                 loading="lazy">
+
+            <span class="photo-caption">Rocks roots</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="tree-roots-01.jpg"
+           data-gallery="interesting trees"
+           data-caption="Tree roots 01">
+
+            <img src="thumbnails/tree-roots-01.jpg"
+                 alt="Tree roots 01"
+                 loading="lazy">
+
+            <span class="photo-caption">Tree roots 01</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>

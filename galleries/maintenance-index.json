@@ -1,60 +1,6 @@
 {
   "galleries": [
     {
-      "id": "birds",
-      "title": "Birds",
-      "category": "Wildlife",
-      "needsReview": true,
-      "reviewStatus": "new",
-      "description": "",
-      "photoCount": 5
-    },
-    {
-      "id": "butterflies",
-      "title": "Butterflies",
-      "category": "Garden Features",
-      "needsReview": true,
-      "reviewStatus": "new",
-      "description": "",
-      "photoCount": 8
-    },
-    {
-      "id": "insects",
-      "title": "Insects",
-      "category": "Garden Features",
-      "needsReview": true,
-      "reviewStatus": "new",
-      "description": "",
-      "photoCount": 10
-    },
-    {
-      "id": "snails",
-      "title": "Snails",
-      "category": "Garden Features",
-      "needsReview": true,
-      "reviewStatus": "new",
-      "description": "",
-      "photoCount": 4
-    },
-    {
-      "id": "the pigs",
-      "title": "The Pigs",
-      "category": "Garden Features",
-      "needsReview": true,
-      "reviewStatus": "new",
-      "description": "",
-      "photoCount": 9
-    },
-    {
-      "id": "the ponies",
-      "title": "The Ponies",
-      "category": "Garden Features",
-      "needsReview": true,
-      "reviewStatus": "new",
-      "description": "",
-      "photoCount": 4
-    },
-    {
       "id": "animals",
       "title": "Animals at Cambo",
       "category": "Wildlife",
@@ -64,31 +10,94 @@
       "photoCount": 6
     },
     {
-      "id": "cambo-den",
-      "title": "Cambo Den Snaps",
+      "id": "around the paths",
+      "title": "Around The Paths",
       "category": "Garden Features",
       "needsReview": false,
       "reviewStatus": "",
-      "description": "Some of the structural features to be found in Cambo Den",
-      "photoCount": 3
+      "description": "Some of the vegetation to be enjoyed while walking in the gardens",
+      "photoCount": 24
     },
     {
-      "id": "morag-snaps",
-      "title": "Morag's Snapshots",
-      "category": "Walks and Snapshots",
+      "id": "birds",
+      "title": "Birds",
+      "category": "Wildlife",
       "needsReview": false,
       "reviewStatus": "",
-      "description": "Some examples of the photographs taken by Morag during the Cambo Walking Group's monday walks.",
-      "photoCount": 4
+      "description": "",
+      "photoCount": 5
+    },
+    {
+      "id": "butterflies",
+      "title": "Butterflies",
+      "category": "Wildlife",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Pictures of butterflies seen in the gardens",
+      "photoCount": 8
+    },
+    {
+      "id": "estate buildings",
+      "title": "Estate Buildings",
+      "category": "Garden Features",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "The buildings that mark the past and the present of the Cambo Estate.",
+      "photoCount": 11
+    },
+    {
+      "id": "flowers & shrubs",
+      "title": "Flowers & Shrubs",
+      "category": "Plant Life",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Pictures of the flowers and shrubs found around the Cambo gardens throughout the year",
+      "photoCount": 50
+    },
+    {
+      "id": "fruits",
+      "title": "Fruits",
+      "category": "Plant Life",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "There are many varieties of fruits to be found in the Kitchen Garden and the Walled Garden.",
+      "photoCount": 5
+    },
+    {
+      "id": "fungi",
+      "title": "Fungi",
+      "category": "Plant Life",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "An assorted collection of photographs of fungi growing in the gardens.",
+      "photoCount": 26
+    },
+    {
+      "id": "insects",
+      "title": "Insects",
+      "category": "Wildlife",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Some of the millions of insects spotted in the gardens",
+      "photoCount": 10
+    },
+    {
+      "id": "interesting trees",
+      "title": "Interesting Trees",
+      "category": "Plant Life",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "The trees in the gardens, and in the Cambo Den in particular, have survived for hundreds of years.",
+      "photoCount": 7
     },
     {
       "id": "morag",
-      "title": "More Morag",
-      "category": "Walks and Snapshots",
+      "title": "Morag's Snaps",
+      "category": "Walker's Pictures",
       "needsReview": false,
       "reviewStatus": "",
-      "description": "Some exceptional snaps of very colourful plants during November, 2026.",
-      "photoCount": 3
+      "description": "Some examples of the photographs taken by Morag during the Cambo Walking Group's monday walks, and some exceptional snaps of very colourful plants during November, 2026.",
+      "photoCount": 7
     },
     {
       "id": "sleeping-bear",
@@ -98,6 +107,42 @@
       "reviewStatus": "",
       "description": "A sleeping bear carved from wood and included in the children's fairy walks",
       "photoCount": 1
+    },
+    {
+      "id": "snails",
+      "title": "Snails",
+      "category": "Wildlife",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Some pictures of snails in the gardens",
+      "photoCount": 4
+    },
+    {
+      "id": "snowdrops",
+      "title": "Snowdrops",
+      "category": "Plant Life",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Cambo Gardens are particularly famous for their snowdrops, and stage the \"Snowdrop Festival\" each year.",
+      "photoCount": 3
+    },
+    {
+      "id": "the pigs",
+      "title": "The Pigs",
+      "category": "Wildlife",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "These pigs are kept in the gardens, and make short work of any apples thrown their way.",
+      "photoCount": 9
+    },
+    {
+      "id": "the ponies",
+      "title": "The Ponies",
+      "category": "Wildlife",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Two ponies kept in the gardens.",
+      "photoCount": 4
     }
   ]
 }

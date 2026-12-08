@@ -1,9 +1,9 @@
 {
   "title": "The Pigs",
-  "description": "",
-  "category": "Garden Features",
+  "description": "These pigs are kept in the gardens, and make short work of any apples thrown their way.",
+  "category": "Wildlife",
   "cover": "Cute Pigs!.jpg",
-  "_needsReview": true,
+  "_needsReview": false,
   "photos": [
     {
       "file": "Cute Pigs!.jpg",
@@ -68,6 +68,5 @@
       "description": "",
       "_fileStamp": "1992626:1796251604000000000"
     }
-  ],
-  "_maintenanceStatus": "new"
+  ]
 }

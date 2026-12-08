@@ -1,10 +1,31 @@
 {
-  "title": "More Morag",
-  "description": "Some exceptional snaps of very colourful plants during November, 2026.",
-  "category": "Walks and Snapshots",
-  "cover": "2026-11-30-04.jpeg",
+  "title": "Morag's Snaps",
+  "description": "Some examples of the photographs taken by Morag during the Cambo Walking Group's monday walks, and some exceptional snaps of very colourful plants during November, 2026.",
+  "category": "Walker's Pictures",
+  "cover": "2026-11-30-05.jpeg",
   "_needsReview": false,
   "photos": [
+    {
+      "file": "2026-03-16 at 19.49.19.jpeg",
+      "title": "2026 03 16 at 19.49.19",
+      "alt": "2026 03 16 at 19.49.19",
+      "description": "",
+      "_fileStamp": "488384:1794344906000000000"
+    },
+    {
+      "file": "2026-06-09 at 09.19.19.jpeg",
+      "title": "2026 06 09 at 09.19.19",
+      "alt": "2026 06 09 at 09.19.19",
+      "description": "",
+      "_fileStamp": "695186:1794345052000000000"
+    },
+    {
+      "file": "2026-07-20 at 10.52.22.jpeg",
+      "title": "2026 07 20 at 10.52.22",
+      "alt": "2026 07 20 at 10.52.22",
+      "description": "",
+      "_fileStamp": "336758:1794345302000000000"
+    },
     {
       "file": "2026-11-30-03.jpeg",
       "title": "Contrasting colours",
@@ -25,6 +46,13 @@
       "alt": "2026 11 30 05",
       "description": "What a variety of colours to adorn the garden",
       "_fileStamp": "694079:1796074614561629700"
+    },
+    {
+      "file": "snowdrops-01.jpeg",
+      "title": "Snowdrops 01",
+      "alt": "Snowdrops 01",
+      "description": "",
+      "_fileStamp": "386256:1794344836000000000"
     }
   ]
 }

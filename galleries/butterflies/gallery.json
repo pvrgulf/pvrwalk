@@ -1,9 +1,9 @@
 {
   "title": "Butterflies",
-  "description": "",
-  "category": "Garden Features",
-  "cover": "Angle Shades Moth (2).JPEG",
-  "_needsReview": true,
+  "description": "Pictures of butterflies seen in the gardens",
+  "category": "Wildlife",
+  "cover": "Cinnabar Moth (2).JPEG",
+  "_needsReview": false,
   "photos": [
     {
       "file": "Angle Shades Moth (2).JPEG",
@@ -61,6 +61,5 @@
       "description": "",
       "_fileStamp": "312690:1796251608000000000"
     }
-  ],
-  "_maintenanceStatus": "new"
+  ]
 }

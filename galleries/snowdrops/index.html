@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Snowdrops — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>Snowdrops</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        <p class="gallery-description">Cambo Gardens are particularly famous for their snowdrops, and stage the &quot;Snowdrop Festival&quot; each year.</p>
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="d78959ed-9535-4945-8953-489e11e2daec.jpg"
+           data-gallery="snowdrops"
+           data-caption="D78959ed 9535 4945 8953 489e11e2daec">
+
+            <img src="thumbnails/d78959ed-9535-4945-8953-489e11e2daec.jpg"
+                 alt="D78959ed 9535 4945 8953 489e11e2daec"
+                 loading="lazy">
+
+            <span class="photo-caption">D78959ed 9535 4945 8953 489e11e2daec</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="IMG_8370.JPEG"
+           data-gallery="snowdrops"
+           data-caption="Img 8370">
+
+            <img src="thumbnails/IMG_8370.JPEG"
+                 alt="Img 8370"
+                 loading="lazy">
+
+            <span class="photo-caption">Img 8370</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="IMG_8373.JPEG"
+           data-gallery="snowdrops"
+           data-caption="Img 8373">
+
+            <img src="thumbnails/IMG_8373.JPEG"
+                 alt="Img 8373"
+                 loading="lazy">
+
+            <span class="photo-caption">Img 8373</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>

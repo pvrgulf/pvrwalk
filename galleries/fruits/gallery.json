@@ -1,0 +1,44 @@
+{
+  "title": "Fruits",
+  "description": "There are many varieties of fruits to be found in the Kitchen Garden and the Walled Garden.",
+  "category": "Plant Life",
+  "cover": "IMG_3073.JPEG",
+  "_needsReview": false,
+  "photos": [
+    {
+      "file": "IMG_1651.JPEG",
+      "title": "Img 1651",
+      "alt": "Img 1651",
+      "description": "",
+      "_fileStamp": "1600240:1796290138000000000"
+    },
+    {
+      "file": "IMG_1901.JPEG",
+      "title": "Img 1901",
+      "alt": "Img 1901",
+      "description": "",
+      "_fileStamp": "1076968:1796290156000000000"
+    },
+    {
+      "file": "IMG_1902.JPEG",
+      "title": "Img 1902",
+      "alt": "Img 1902",
+      "description": "",
+      "_fileStamp": "1442730:1796290156000000000"
+    },
+    {
+      "file": "IMG_1903.JPEG",
+      "title": "Img 1903",
+      "alt": "Img 1903",
+      "description": "",
+      "_fileStamp": "792477:1796290156000000000"
+    },
+    {
+      "file": "IMG_3073.JPEG",
+      "title": "Img 3073",
+      "alt": "Img 3073",
+      "description": "",
+      "_fileStamp": "569636:1796290136000000000"
+    }
+  ]
+}

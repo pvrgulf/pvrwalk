@@ -2,8 +2,8 @@
   "title": "Birds",
   "description": "",
   "category": "Wildlife",
-  "cover": "Grey Herons.JPEG",
-  "_needsReview": true,
+  "cover": "Robin.JPEG",
+  "_needsReview": false,
   "photos": [
     {
       "file": "Grey Herons.JPEG",
@@ -40,6 +40,5 @@
       "description": "",
       "_fileStamp": "50676:1796251602000000000"
     }
-  ],
-  "_maintenanceStatus": "new"
+  ]
 }

@@ -1,9 +1,9 @@
 {
   "title": "Snails",
-  "description": "",
-  "category": "Garden Features",
+  "description": "Some pictures of snails in the gardens",
+  "category": "Wildlife",
   "cover": "Grove snail (2).JPEG",
-  "_needsReview": true,
+  "_needsReview": false,
   "photos": [
     {
       "file": "Grove snail (2).JPEG",
@@ -33,6 +33,5 @@
       "description": "",
       "_fileStamp": "580036:1796251604000000000"
     }
-  ],
-  "_maintenanceStatus": "new"
+  ]
 }

@@ -1,9 +1,9 @@
 {
   "title": "The Ponies",
-  "description": "",
-  "category": "Garden Features",
-  "cover": "Feeding time!.JPEG",
-  "_needsReview": true,
+  "description": "Two ponies kept in the gardens.",
+  "category": "Wildlife",
+  "cover": "Pony.JPEG",
+  "_needsReview": false,
   "photos": [
     {
       "file": "Feeding time!.JPEG",
@@ -33,6 +33,5 @@
       "description": "",
       "_fileStamp": "1007661:1796251606000000000"
     }
-  ],
-  "_maintenanceStatus": "new"
+  ]
 }

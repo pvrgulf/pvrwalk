@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Fruits — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>Fruits</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        <p class="gallery-description">There are many varieties of fruits to be found in the Kitchen Garden and the Walled Garden.</p>
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="IMG_1651.JPEG"
+           data-gallery="fruits"
+           data-caption="Img 1651">
+
+            <img src="thumbnails/IMG_1651.JPEG"
+                 alt="Img 1651"
+                 loading="lazy">
+
+            <span class="photo-caption">Img 1651</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="IMG_1901.JPEG"
+           data-gallery="fruits"
+           data-caption="Img 1901">
+
+            <img src="thumbnails/IMG_1901.JPEG"
+                 alt="Img 1901"
+                 loading="lazy">
+
+            <span class="photo-caption">Img 1901</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="IMG_1902.JPEG"
+           data-gallery="fruits"
+           data-caption="Img 1902">
+
+            <img src="thumbnails/IMG_1902.JPEG"
+                 alt="Img 1902"
+                 loading="lazy">
+
+            <span class="photo-caption">Img 1902</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="IMG_1903.JPEG"
+           data-gallery="fruits"
+           data-caption="Img 1903">
+
+            <img src="thumbnails/IMG_1903.JPEG"
+                 alt="Img 1903"
+                 loading="lazy">
+
+            <span class="photo-caption">Img 1903</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="IMG_3073.JPEG"
+           data-gallery="fruits"
+           data-caption="Img 3073">
+
+            <img src="thumbnails/IMG_3073.JPEG"
+                 alt="Img 3073"
+                 loading="lazy">
+
+            <span class="photo-caption">Img 3073</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>
