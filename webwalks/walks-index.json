@@ -1,0 +1,13 @@
+{
+  "walks": [
+    { "id": "01A", "title": "Cambo Woodlands Circular Walk", "folder": "01A - Cambo Woodlands Circular Walk" },
+    { "id": "02A", "title": "Cambo Cottages Walk", "folder": "02A - Cambo Cottages Walk" },
+    { "id": "03A", "title": "Cambo Estate Walk", "folder": "03A - Cambo Estate Walk" },
+    { "id": "04A", "title": "Mausoleum Walk", "folder": "04A - Mausoleum Walk" },
+    { "id": "05A", "title": "Hag Stones Walk", "folder": "05A - Hag Stones Walk" },
+    { "id": "06A", "title": "Distillery Walk", "folder": "06A - Distillery Walk" },
+    { "id": "07A", "title": "Cambo Circular Walk", "folder": "07A - Cambo Circular Walk" },
+    { "id": "08A", "title": "Cambo Walled Garden Walk", "folder": "08A - Cambo Walled Garden Walk" },
+    { "id": "09A", "title": "Links Walk", "folder": "09A - Links Walk" }
+  ]
+}

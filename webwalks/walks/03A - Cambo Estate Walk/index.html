@@ -11,6 +11,7 @@
         <link href="../../assets/css/walks.css" rel="stylesheet" />
         <link href="../../assets/css/gallery.css" rel="stylesheet" />
         <script defer="" src="../../assets/js/gallery.js"></script>
+            <script defer src="../../assets/js/poi-cards.js"></script>
     </head>
 
     <body>
@@ -135,17 +136,7 @@
                     <p class="section-intro">Use View Gallery to see photos and details for these features.</p>
                 </div>
                 <div class="poi-grid">
-                    <article class="poi-card">
-                        <div class="poi-cover"><img src="../../../galleries/estate%20buildings/thumbnails/Cambo%20House.jpg"
-                                alt="Cambo House, cover image for the Estate Buildings gallery"></div>
-                        <div class="poi-body">
-                            <h3 class="gallery-title" aria-live="polite"></h3>
-                            <p class="gallery-description"></p>
-                            <a class="gallery-link" href="../../../galleries/estate%20buildings/index.html">
-                                View Gallery →
-                            </a>
-                        </div>
-                    </article>
+                    <div class="poi-gallery-slot" data-poi-file="poi.json"><p>Loading photo galleries…</p></div>
                 </div>
             </section>
             <section class="info-grid section">
@@ -302,61 +293,6 @@
                 type="button">›</button>
             <p aria-live="polite" class="lightbox-caption"></p>
         </dialog>
-        <script id="gallery-return-context">
-            (function () {
-                const cards = Array.from(document.querySelectorAll('.poi-card'));
-
-                // Give each POI card a stable return anchor.
-                cards.forEach(function (card, index) {
-                    if (!card.id) {
-                        card.id = 'poi-' + (index + 1);
-                    }
-                });
-
-                // Pass the specific POI anchor to each gallery.
-                document.querySelectorAll('a[href*="/galleries/"]').forEach(function (link) {
-                    const target = new URL(link.href, window.location.href);
-
-                    if (!target.pathname.includes('/galleries/')) {
-                        return;
-                    }
-
-                    const card = link.closest('.poi-card');
-                    const returnUrl = new URL(window.location.href);
-
-                    if (card) {
-                        returnUrl.hash = card.id;
-                    } else {
-                        returnUrl.hash = '';
-                    }
-
-                    target.searchParams.set('returnTo', returnUrl.href);
-                    link.href = target.href;
-                });
-            
-                // Load the gallery name and description from its own details file.
-                cards.forEach(function (card) {
-                    const link = card.querySelector(".gallery-link");
-                    const title = card.querySelector(".gallery-title");
-                    const description = card.querySelector(".gallery-description");
-                    if (!link || !title || !description) return;
-                    const detailsUrl = new URL("gallery.json", link.href);
-                    fetch(detailsUrl)
-                        .then(function (response) {
-                            if (!response.ok) throw new Error("Gallery details unavailable");
-                            return response.json();
-                        })
-                        .then(function (details) {
-                            title.textContent = details.title || "Gallery";
-                            description.textContent = details.description || "";
-                            description.hidden = !details.description;
-                        })
-                        .catch(function () {
-                            title.textContent = "Gallery details could not be loaded";
-                            description.hidden = true;
-                        });
-                });})();
-        </script>
         <script id="section-menu-behaviour">
             (function () {
                 // Close the menu after a section has been selected.

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Walk POI Editor — Cambo Walks</title>
+    <link rel="stylesheet" href="assets/css/poi-editor.css">
+</head>
+<body>
+<main class="poi-editor-page" id="poi-editor-main" hidden>
+    <header class="editor-header">
+        <div>
+            <p class="editor-kicker">Walk Details · Maintenance</p>
+            <h1>Walk POI Editor</h1>
+        </div>
+        <a class="back-link" href="index.html">Back to Walk Details</a>
+    </header>
+
+    <p class="intro">Choose a walk, then add, remove, or reorder its gallery links. You choose which galleries match the walk. The editor supplies each gallery’s current name, description, and cover picture.</p>
+
+    <section class="editor-panel walk-choice-panel" aria-labelledby="walk-heading">
+        <h2 id="walk-heading">Choose a walk</h2>
+        <label for="walk-select">Walk details page</label>
+        <select id="walk-select" disabled><option value="">Loading walks…</option></select>
+    </section>
+
+    <section class="editor-panel" aria-labelledby="add-heading">
+        <h2 id="add-heading">Add a gallery to this walk</h2>
+        <div class="add-controls">
+            <label for="category-filter">Show gallery type</label>
+            <select id="category-filter"><option value="">All types</option></select>
+            <label for="gallery-select">Choose a gallery</label>
+            <select id="gallery-select" disabled><option value="">Loading galleries…</option></select>
+            <button id="add-gallery" type="button" disabled>Add to walk</button>
+        </div>
+        <div id="gallery-preview" class="gallery-preview" aria-live="polite"></div>
+    </section>
+
+    <section class="editor-panel" aria-labelledby="current-heading">
+        <h2 id="current-heading">Galleries currently on this walk</h2>
+        <p>Use the arrows to change their order, or remove a gallery from this walk.</p>
+        <ol id="poi-list" class="poi-list"><li>Loading the current list…</li></ol>
+    </section>
+
+    <section class="save-panel" aria-labelledby="save-heading">
+        <h2 id="save-heading">Save your changes</h2>
+        <p>Download the list, then in File Explorer replace the file in this folder:</p>
+        <p class="file-location"><code id="file-location">Loading walk folder…</code></p>
+        <p>There is no need to run the gallery builder. Refresh the Walk 01A page to see your changes.</p>
+        <div class="download-row">
+            <button id="download-poi" type="button" disabled>Download this walk’s POI list</button>
+            <span id="editor-status" role="status">Loading the editor…</span>
+        </div>
+        <p><a id="open-walk-link" href="index.html">Open this walk’s details page</a></p>
+    </section>
+</main>
+
+<main class="poi-editor-page" id="local-only-message" hidden>
+    <h1>Walk POI Editor</h1>
+    <p>This editor is available from the local website on your computer.</p>
+    <a class="back-link" href="index.html">Back to Walk Details</a>
+</main>
+<script src="assets/js/poi-editor-access.js"></script>
+</body>
+</html>
