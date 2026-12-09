@@ -120,6 +120,13 @@ body {
 	font-size: 0.85rem;
 }
 
+.gallery-card .gallery-photo-count {
+	padding: 0 14px 5px;
+	color: #245b2c;
+	font-size: 0.82rem;
+	font-weight: 700;
+}
+
 /* =========================================
    PHOTOGRAPH GRID
    ========================================= */

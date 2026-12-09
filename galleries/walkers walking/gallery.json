@@ -1,0 +1,37 @@
+{
+  "title": "Walkers Walking",
+  "description": "",
+  "category": "Walker's Pictures",
+  "cover": "Three Bridges.JPEG",
+  "_needsReview": false,
+  "photos": [
+    {
+      "file": "Coffee after a walk!.jpg",
+      "title": "Coffee after a walk!",
+      "alt": "Coffee after a walk!",
+      "description": "",
+      "_fileStamp": "678978:1796766772000000000"
+    },
+    {
+      "file": "Coffee in the courtyard.jpg",
+      "title": "Coffee in the courtyard",
+      "alt": "Coffee in the courtyard",
+      "description": "",
+      "_fileStamp": "681327:1796766770000000000"
+    },
+    {
+      "file": "Three Bridges.JPEG",
+      "title": "Three bridges",
+      "alt": "Three bridges",
+      "description": "",
+      "_fileStamp": "2076161:1796766770000000000"
+    },
+    {
+      "file": "Wooden footbridge.JPEG",
+      "title": "Wooden footbridge",
+      "alt": "Wooden footbridge",
+      "description": "",
+      "_fileStamp": "2245899:1796766770000000000"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Off Grid",
+  "description": "Cambo is the pilot site for two cabins designed and built by Scottish sustainable travel pioneers, Off Grid Travel. The off grid experience at Cambo is about unplugging, having fun and reconnecting with the people around you. Head off into the wild, or just kick back and relax in your accommodation. There are two different accommodation types, ideal for couples, solo travellers, families or groups.",
+  "category": "Garden Features",
+  "cover": "The Bothy.jpg",
+  "_needsReview": false,
+  "photos": [
+    {
+      "file": "The Bothy.jpg",
+      "title": "The bothy",
+      "alt": "The bothy",
+      "description": "",
+      "_fileStamp": "108357:1793706480000000000"
+    },
+    {
+      "file": "The Hideaway.jpg",
+      "title": "The hideaway",
+      "alt": "The hideaway",
+      "description": "",
+      "_fileStamp": "144186:1793706340000000000"
+    }
+  ]
+}

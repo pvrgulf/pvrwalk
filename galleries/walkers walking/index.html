@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Walkers Walking — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>Walkers Walking</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="Coffee%20after%20a%20walk%21.jpg"
+           data-gallery="walkers walking"
+           data-caption="Coffee after a walk!">
+
+            <img src="thumbnails/Coffee%20after%20a%20walk%21.jpg"
+                 alt="Coffee after a walk!"
+                 loading="lazy">
+
+            <span class="photo-caption">Coffee after a walk!</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Coffee%20in%20the%20courtyard.jpg"
+           data-gallery="walkers walking"
+           data-caption="Coffee in the courtyard">
+
+            <img src="thumbnails/Coffee%20in%20the%20courtyard.jpg"
+                 alt="Coffee in the courtyard"
+                 loading="lazy">
+
+            <span class="photo-caption">Coffee in the courtyard</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Three%20Bridges.JPEG"
+           data-gallery="walkers walking"
+           data-caption="Three bridges">
+
+            <img src="thumbnails/Three%20Bridges.JPEG"
+                 alt="Three bridges"
+                 loading="lazy">
+
+            <span class="photo-caption">Three bridges</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Wooden%20footbridge.JPEG"
+           data-gallery="walkers walking"
+           data-caption="Wooden footbridge">
+
+            <img src="thumbnails/Wooden%20footbridge.JPEG"
+                 alt="Wooden footbridge"
+                 loading="lazy">
+
+            <span class="photo-caption">Wooden footbridge</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>

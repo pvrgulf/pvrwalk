@@ -1,6 +1,6 @@
 {
   "title": "Around The Paths",
-  "description": "Some of the vegetation to be enjoyed while walking in the gardens",
+  "description": "Some of the views and vegetation to be enjoyed while walking in the gardens",
   "category": "Garden Features",
   "cover": "cambo-burn-waterfall.jpg",
   "_needsReview": false,
@@ -46,6 +46,20 @@
       "alt": "Bc17dddf d005 4dec 9742 b94bde49c435",
       "description": "",
       "_fileStamp": "596896:1796290144000000000"
+    },
+    {
+      "file": "Beach path.JPEG",
+      "title": "Beach path",
+      "alt": "Beach path",
+      "description": "",
+      "_fileStamp": "1202131:1796766768000000000"
+    },
+    {
+      "file": "Cambo Ness.jpg",
+      "title": "Cambo ness",
+      "alt": "Cambo ness",
+      "description": "",
+      "_fileStamp": "209101:1796766770000000000"
     },
     {
       "file": "cambo-burn-waterfall.jpg",

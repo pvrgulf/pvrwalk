@@ -248,6 +248,46 @@ a {
 	font-size: 0.82rem;
 }
 
+/* Reader frame and controls match the site's green palette. The page images,
+   paper colors and page-turn effects are intentionally left unchanged. */
+body.booklet-reader {
+	color: #292929;
+	background: #f4f2ed;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+body.booklet-reader .reader-title {
+	color: #245b2c;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: 700;
+}
+
+body.booklet-reader .reader-subtitle,
+body.booklet-reader .page-count,
+body.booklet-reader .reader-hint {
+	color: #5e6b5e;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+body.booklet-reader .reader-control,
+body.booklet-reader .pdf-control {
+	border: 0;
+	border-radius: 50px;
+	color: #fff;
+	background: #16852b;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: 700;
+}
+
+body.booklet-reader .reader-control:hover,
+body.booklet-reader .reader-control:focus-visible,
+body.booklet-reader .pdf-control:hover,
+body.booklet-reader .pdf-control:focus-visible {
+	color: #fff;
+	background: #245b2c;
+	border-color: #245b2c;
+}
+
 /* ==========================================================
    DESKTOP SPREAD EDGES
    ========================================================== */

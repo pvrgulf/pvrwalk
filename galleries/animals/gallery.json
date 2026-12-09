@@ -6,6 +6,27 @@
   "_needsReview": false,
   "photos": [
     {
+      "file": "Roe deer (2).JPEG",
+      "title": "Roe deer in the Den.",
+      "alt": "Sometimes the roe deer can be found wandering through Cambo Den.",
+      "description": "Sometimes the roe deer can be found wandering through Cambo Den.",
+      "_fileStamp": "246175:1796251610000000000"
+    },
+    {
+      "file": "Roe deer.JPEG",
+      "title": "Roe deer",
+      "alt": "An example of the roe deer that can sometimes wander through the Den.",
+      "description": "An example of the roe deer that can sometimes wander through the Den.",
+      "_fileStamp": "168264:1796251610000000000"
+    },
+    {
+      "file": "Cows.jpg",
+      "title": "Some curious cows",
+      "alt": "These cows wanted to see what all the excitement was about.",
+      "description": "These cows wanted to see what all the excitement was about.",
+      "_fileStamp": "270414:1796251602000000000"
+    },
+    {
       "file": "Badger.PNG",
       "title": "Hello, what's this?",
       "alt": "A still from a hidden camera that caught this badger investigating it.",
@@ -20,32 +41,11 @@
       "_fileStamp": "1588094:1796251614000000000"
     },
     {
-      "file": "Cows.jpg",
-      "title": "Some curious cows",
-      "alt": "These cows wanted to see what all the excitement was about.",
-      "description": "These cows wanted to see what all the excitement was about.",
-      "_fileStamp": "270414:1796251602000000000"
-    },
-    {
       "file": "Fox.PNG",
       "title": "And it's a Fox",
       "alt": "A still from a hidden camera caught sight of this fox.",
       "description": "A still from a hidden camera caught sight of this fox.",
       "_fileStamp": "546159:1796251614000000000"
-    },
-    {
-      "file": "Roe deer (2).JPEG",
-      "title": "Roe deer in the Den.",
-      "alt": "Sometimes the roe deer can be found wandering through Cambo Den.",
-      "description": "Sometimes the roe deer can be found wandering through Cambo Den.",
-      "_fileStamp": "246175:1796251610000000000"
-    },
-    {
-      "file": "Roe deer.JPEG",
-      "title": "Roe deer",
-      "alt": "An example of the roe deer that can sometimes wander through the Den.",
-      "description": "An example of the roe deer that can sometimes wander through the Den.",
-      "_fileStamp": "168264:1796251610000000000"
     }
   ]
 }

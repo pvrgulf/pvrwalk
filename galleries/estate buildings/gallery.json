@@ -2,9 +2,23 @@
   "title": "Estate Buildings",
   "description": "The buildings that mark the past and the present of the Cambo Estate.",
   "category": "Garden Features",
-  "cover": "Cambo House.jpg",
+  "cover": "Cambo House.JPEG",
   "_needsReview": false,
   "photos": [
+    {
+      "file": "Cambo House-2.jpg",
+      "title": "Cambo house 2",
+      "alt": "Cambo house 2",
+      "description": "",
+      "_fileStamp": "519675:1796766770000000000"
+    },
+    {
+      "file": "Cambo House.JPEG",
+      "title": "Cambo house",
+      "alt": "Cambo house",
+      "description": "",
+      "_fileStamp": "1916947:1796766768000000000"
+    },
     {
       "file": "Cambo House.jpg",
       "title": "Cambo house",
@@ -18,6 +32,13 @@
       "alt": "Coachouse",
       "description": "",
       "_fileStamp": "149108:1788990654000000000"
+    },
+    {
+      "file": "Curling Hut (2).JPEG",
+      "title": "Curling hut (2)",
+      "alt": "Curling hut (2)",
+      "description": "",
+      "_fileStamp": "1736718:1796766770000000000"
     },
     {
       "file": "Curling Hut.JPEG",
@@ -69,18 +90,11 @@
       "_fileStamp": "163591:1793320216000000000"
     },
     {
-      "file": "The Bothy.jpg",
-      "title": "The bothy",
-      "alt": "The bothy",
+      "file": "Store.JPEG",
+      "title": "Store",
+      "alt": "Store",
       "description": "",
-      "_fileStamp": "108357:1793706480000000000"
-    },
-    {
-      "file": "The Hideaway.jpg",
-      "title": "The hideaway",
-      "alt": "The hideaway",
-      "description": "",
-      "_fileStamp": "144186:1793706340000000000"
+      "_fileStamp": "2294705:1796766772000000000"
     }
   ]
 }

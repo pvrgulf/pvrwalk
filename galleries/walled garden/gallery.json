@@ -1,0 +1,37 @@
+{
+  "title": "Walled Garden",
+  "description": "",
+  "category": "Garden Features",
+  "cover": "Walled Garden.jpg",
+  "_needsReview": false,
+  "photos": [
+    {
+      "file": "Glasshouse.JPEG",
+      "title": "Glasshouse",
+      "alt": "Glasshouse",
+      "description": "",
+      "_fileStamp": "1346651:1796766770000000000"
+    },
+    {
+      "file": "Japanese Tea House.JPEG",
+      "title": "Japanese tea house",
+      "alt": "Japanese tea house",
+      "description": "",
+      "_fileStamp": "1384159:1796766768000000000"
+    },
+    {
+      "file": "The Cartwheelers.jpg",
+      "title": "The cartwheelers",
+      "alt": "The cartwheelers",
+      "description": "",
+      "_fileStamp": "146633:1796766770000000000"
+    },
+    {
+      "file": "Walled Garden.jpg",
+      "title": "Walled garden",
+      "alt": "Walled garden",
+      "description": "",
+      "_fileStamp": "409107:1796766770000000000"
+    }
+  ]
+}

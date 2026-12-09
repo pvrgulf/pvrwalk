@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Off Grid — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>Off Grid</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        <p class="gallery-description">Cambo is the pilot site for two cabins designed and built by Scottish sustainable travel pioneers, Off Grid Travel. The off grid experience at Cambo is about unplugging, having fun and reconnecting with the people around you. Head off into the wild, or just kick back and relax in your accommodation. There are two different accommodation types, ideal for couples, solo travellers, families or groups.</p>
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="The%20Bothy.jpg"
+           data-gallery="off grid"
+           data-caption="The bothy">
+
+            <img src="thumbnails/The%20Bothy.jpg"
+                 alt="The bothy"
+                 loading="lazy">
+
+            <span class="photo-caption">The bothy</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="The%20Hideaway.jpg"
+           data-gallery="off grid"
+           data-caption="The hideaway">
+
+            <img src="thumbnails/The%20Hideaway.jpg"
+                 alt="The hideaway"
+                 loading="lazy">
+
+            <span class="photo-caption">The hideaway</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>

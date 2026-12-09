@@ -371,7 +371,7 @@ def reader_html(title, page_count, print_pdf_name):
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{html.escape(title)} — Cambo Walks</title>
-    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../style.css?v=2">
     <style>
 {desktop_state_css(page_count)}
 {mobile_state_css(page_count)}
@@ -448,18 +448,20 @@ def library_html(booklets):
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cambo Walks — Booklets</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../assets/css/library.css">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="../assets/css/library.css?v=2">
 </head>
 <body class="library-page">
     <header class="site-header">
-        <p class="eyebrow">Cambo Walks</p>
-        <h1>Walk Booklets</h1>
-        <p class="intro">Choose a walk to open its digital booklet.</p>
+        <div class="booklet-header-copy">
+            <p class="eyebrow">Cambo Walks</p>
+            <h1>Walk Booklets</h1>
+            <p class="intro">Choose a walk to open its digital booklet.</p>
+        </div>
+        <a class="pdf-control" href="../home.html">← HOME</a>
     </header>
 
     <main class="library-main">
-        <div class="library-site-link-wrap"><a class="pdf-control" href="../home.html">← Back to Cambo Walks website</a></div>
         <div class="booklet-list">
             {''.join(cards)}
         </div>

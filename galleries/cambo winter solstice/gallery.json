@@ -1,0 +1,30 @@
+{
+  "title": "Cambo Winter Solstice",
+  "description": "",
+  "category": "Events",
+  "cover": "Cambo Winter Solstice.jpg",
+  "_needsReview": false,
+  "photos": [
+    {
+      "file": "Cambo Winter Solstice (2).JPEG",
+      "title": "Cambo winter solstice (2)",
+      "alt": "Cambo winter solstice (2)",
+      "description": "",
+      "_fileStamp": "684841:1796766770000000000"
+    },
+    {
+      "file": "Cambo Winter Solstice.JPEG",
+      "title": "Cambo winter solstice",
+      "alt": "Cambo winter solstice",
+      "description": "",
+      "_fileStamp": "1743144:1796766768000000000"
+    },
+    {
+      "file": "Cambo Winter Solstice.jpg",
+      "title": "Cambo winter solstice",
+      "alt": "Cambo winter solstice",
+      "description": "",
+      "_fileStamp": "426491:1796766768000000000"
+    }
+  ]
+}

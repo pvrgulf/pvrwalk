@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Cambo Winter Solstice — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>Cambo Winter Solstice</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="Cambo%20Winter%20Solstice%20%282%29.JPEG"
+           data-gallery="cambo winter solstice"
+           data-caption="Cambo winter solstice (2)">
+
+            <img src="thumbnails/Cambo%20Winter%20Solstice%20%282%29.JPEG"
+                 alt="Cambo winter solstice (2)"
+                 loading="lazy">
+
+            <span class="photo-caption">Cambo winter solstice (2)</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Cambo%20Winter%20Solstice.JPEG"
+           data-gallery="cambo winter solstice"
+           data-caption="Cambo winter solstice">
+
+            <img src="thumbnails/Cambo%20Winter%20Solstice.JPEG"
+                 alt="Cambo winter solstice"
+                 loading="lazy">
+
+            <span class="photo-caption">Cambo winter solstice</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Cambo%20Winter%20Solstice.jpg"
+           data-gallery="cambo winter solstice"
+           data-caption="Cambo winter solstice">
+
+            <img src="thumbnails/Cambo%20Winter%20Solstice.jpg"
+                 alt="Cambo winter solstice"
+                 loading="lazy">
+
+            <span class="photo-caption">Cambo winter solstice</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>

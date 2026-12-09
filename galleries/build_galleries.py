@@ -22,6 +22,7 @@ IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 
 GENERATED_MARKER = "<!-- CAMBO-WALKS-GENERATED-GALLERY -->"
 MAINTENANCE_INDEX = GALLERY_ROOT / "maintenance-index.json"
+CATEGORY_ORDER_FILE = GALLERY_ROOT / "category-order.json"
 
 
 # =========================================
@@ -137,16 +138,20 @@ def ensure_gallery_config(folder, photos):
     data.setdefault("_needsReview", not existed)
 
     known = {}
+    prior_order = []
     for item in data.get("photos", []):
         if isinstance(item, dict):
             filename = item.get("file") or item.get("src")
             if filename:
-                known[Path(filename).name] = item
+                filename = Path(filename).name
+                if filename not in known:
+                    prior_order.append(filename)
+                    known[filename] = item
     prior_files = set(known)
     current_files = {image.name for image in photos}
     photos_changed = bool(existed and prior_files and prior_files != current_files)
     is_new_gallery = not existed
-    current = []
+    current = {}
     new_photos = False
     for image in photos:
         detail = known.get(image.name)
@@ -165,9 +170,11 @@ def ensure_gallery_config(folder, photos):
             detail.setdefault("alt", detail.get("title", image.name))
             detail.setdefault("description", "")
             detail["_fileStamp"] = file_stamp
-        current.append(detail)
+        current[image.name] = detail
 
-    data["photos"] = current
+    ordered_names = [name for name in prior_order if name in current]
+    ordered_names.extend(name for name in current if name not in ordered_names)
+    data["photos"] = [current[name] for name in ordered_names]
     if new_photos or photos_changed:
         data["_needsReview"] = True
         if not is_new_gallery:
@@ -392,12 +399,15 @@ def main_gallery_page(galleries):
         by_category.setdefault(data.get("category", "Other Galleries"), []).append((folder, photos, data))
 
     sections = []
-    for category in sorted(by_category, key=natural_sort_key):
+    for category in read_category_order(by_category):
         cards = []
         for folder, photos, data in sorted(by_category[category], key=lambda item: natural_sort_key(item[2]["title"])):
             cover_photo = next((photo for photo in photos if photo.name == data.get("cover")), photos[0])
             thumbnail = Path(folder.name) / THUMBNAIL_FOLDER / cover_photo.name
-            description_html = f'<small>{escape(data.get("description", ""))}</small>' if data.get("description") else ""
+            photo_count = len(photos)
+            photo_label = "photo" if photo_count == 1 else "photos"
+            count_html = f'<small class="gallery-photo-count">{photo_count} {photo_label}</small>'
+            description_html = f'<small class="gallery-description">{escape(data.get("description", ""))}</small>' if data.get("description") else ""
             cards.append(f"""
         <a class="gallery-card"
            href="{quote(folder.name)}/index.html">
@@ -407,6 +417,7 @@ def main_gallery_page(galleries):
                  loading="lazy">
 
             <span>{escape(data['title'])}</span>
+{count_html}
 {description_html}
 
         </a>
@@ -423,7 +434,7 @@ def main_gallery_page(galleries):
 
     <title>Garden Galleries — Cambo Walks</title>
 
-    <link rel="stylesheet" href="gallery.css">
+    <link rel="stylesheet" href="gallery.css?v=2">
 </head>
 
 <body>
@@ -452,6 +463,30 @@ def main_gallery_page(galleries):
         page,
         encoding="utf-8"
     )
+
+
+def read_category_order(categories):
+    """Use the saved category order, then append any new categories alphabetically."""
+    active = set(categories)
+    requested = []
+
+    if CATEGORY_ORDER_FILE.exists():
+        try:
+            with CATEGORY_ORDER_FILE.open("r", encoding="utf-8-sig") as file:
+                data = json.load(file)
+        except (json.JSONDecodeError, OSError) as error:
+            raise ValueError(f"Problem reading {CATEGORY_ORDER_FILE}:\n{error}")
+
+        if not isinstance(data, dict) or not isinstance(data.get("categories", []), list):
+            raise ValueError(f"{CATEGORY_ORDER_FILE} must contain a list named 'categories'.")
+        requested = [item for item in data.get("categories", []) if isinstance(item, str)]
+
+    ordered = []
+    for category in requested:
+        if category in active and category not in ordered:
+            ordered.append(category)
+    ordered.extend(sorted(active - set(ordered), key=natural_sort_key))
+    return ordered
 
 
 # =========================================
@@ -502,14 +537,16 @@ def main():
             continue
 
         settings = ensure_gallery_config(folder, photos)
+        photo_files = {photo.name: photo for photo in photos}
+        ordered_photos = [photo_files[item["file"]] for item in settings["photos"] if item["file"] in photo_files]
 
         print(f"  Title: {settings['title']}")
         print(f"  Photographs: {len(photos)}")
         if settings.get("_needsReview"):
             print("  Maintenance: details need review")
 
-        update_thumbnails(folder, photos)
-        galleries.append((folder, photos, settings))
+        update_thumbnails(folder, ordered_photos)
+        galleries.append((folder, ordered_photos, settings))
 
         print()
 

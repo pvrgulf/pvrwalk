@@ -15,8 +15,8 @@
       "category": "Garden Features",
       "needsReview": false,
       "reviewStatus": "",
-      "description": "Some of the vegetation to be enjoyed while walking in the gardens",
-      "photoCount": 24
+      "description": "Some of the views and vegetation to be enjoyed while walking in the gardens",
+      "photoCount": 26
     },
     {
       "id": "birds",
@@ -37,13 +37,22 @@
       "photoCount": 8
     },
     {
+      "id": "cambo winter solstice",
+      "title": "Cambo Winter Solstice",
+      "category": "Events",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "",
+      "photoCount": 3
+    },
+    {
       "id": "estate buildings",
       "title": "Estate Buildings",
       "category": "Garden Features",
       "needsReview": false,
       "reviewStatus": "",
       "description": "The buildings that mark the past and the present of the Cambo Estate.",
-      "photoCount": 11
+      "photoCount": 13
     },
     {
       "id": "flowers & shrubs",
@@ -73,6 +82,15 @@
       "photoCount": 26
     },
     {
+      "id": "garden features",
+      "title": "Garden Features",
+      "category": "Garden Features",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Some of the unique and quirky features to be found in the gardens",
+      "photoCount": 24
+    },
+    {
       "id": "insects",
       "title": "Insects",
       "category": "Wildlife",
@@ -91,6 +109,15 @@
       "photoCount": 7
     },
     {
+      "id": "lost elf village",
+      "title": "Lost Elf Village",
+      "category": "Garden Features",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "An exciting and imaginative play area for the children.",
+      "photoCount": 2
+    },
+    {
       "id": "morag",
       "title": "Morag's Snaps",
       "category": "Walker's Pictures",
@@ -98,6 +125,15 @@
       "reviewStatus": "",
       "description": "Some examples of the photographs taken by Morag during the Cambo Walking Group's monday walks, and some exceptional snaps of very colourful plants during November, 2026.",
       "photoCount": 7
+    },
+    {
+      "id": "off grid",
+      "title": "Off Grid",
+      "category": "Garden Features",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "Cambo is the pilot site for two cabins designed and built by Scottish sustainable travel pioneers, Off Grid Travel. The off grid experience at Cambo is about unplugging, having fun and reconnecting with the people around you. Head off into the wild, or just kick back and relax in your accommodation. There are two different accommodation types, ideal for couples, solo travellers, families or groups.",
+      "photoCount": 2
     },
     {
       "id": "sleeping-bear",
@@ -127,6 +163,15 @@
       "photoCount": 3
     },
     {
+      "id": "beach of dreams",
+      "title": "The Beach Of Dreams Silks - 2025",
+      "category": "Events",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "The Beach of Dreams Silks sat at the heart of the Beach of Dreams programme, exploring our connections with the coastline and the significance of colour in the natural world. This national artwork featured over 820 naturally dyed silk pennants, each inspired by a specific place along the UK's diverse shoreline. \n\nMobile by design, each pennant tells a story — a dream rooted in place. Together, they formed a vibrant, hopeful tapestry of memory, imagination, and a collective vision for the future of our coast.\n",
+      "photoCount": 3
+    },
+    {
       "id": "the pigs",
       "title": "The Pigs",
       "category": "Wildlife",
@@ -142,6 +187,24 @@
       "needsReview": false,
       "reviewStatus": "",
       "description": "Two ponies kept in the gardens.",
+      "photoCount": 4
+    },
+    {
+      "id": "walkers walking",
+      "title": "Walkers Walking",
+      "category": "Walker's Pictures",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "",
+      "photoCount": 4
+    },
+    {
+      "id": "walled garden",
+      "title": "Walled Garden",
+      "category": "Garden Features",
+      "needsReview": false,
+      "reviewStatus": "",
+      "description": "",
       "photoCount": 4
     }
   ]

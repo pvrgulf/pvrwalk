@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- CAMBO-WALKS-GENERATED-GALLERY -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Lost Elf Village — Cambo Walks</title>
+
+    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+
+            <h1>Lost Elf Village</h1>
+
+            <a href="../index.html" class="gallery-back" id="gallery-back">
+                Back to Galleries
+            </a>
+
+        </header>
+
+        <p class="gallery-description">An exciting and imaginative play area for the children.</p>
+
+        <section class="photo-grid">
+
+            
+        <a class="gallery-photo zoom"
+           href="Lost%20Elf%20Village%20%282%29.JPEG"
+           data-gallery="lost elf village"
+           data-caption="Lost elf village (2)">
+
+            <img src="thumbnails/Lost%20Elf%20Village%20%282%29.JPEG"
+                 alt="Lost elf village (2)"
+                 loading="lazy">
+
+            <span class="photo-caption">Lost elf village (2)</span>
+            
+
+        </a>
+        
+        <a class="gallery-photo zoom"
+           href="Lost%20Elf%20Village.JPEG"
+           data-gallery="lost elf village"
+           data-caption="Lost elf village">
+
+            <img src="thumbnails/Lost%20Elf%20Village.JPEG"
+                 alt="Lost elf village"
+                 loading="lazy">
+
+            <span class="photo-caption">Lost elf village</span>
+            
+
+        </a>
+        
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/lightbox.js"></script>
+    <script>
+        (function () {
+            const backLink = document.getElementById("gallery-back");
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get("returnTo");
+            if (!backLink || !returnTo) return;
+
+            try {
+                const target = new URL(returnTo, window.location.href);
+                const current = new URL(window.location.href);
+                // Only allow return destinations on the same site/protocol.
+                if (target.protocol === current.protocol && target.host === current.host) {
+                    backLink.href = target.href;
+                    backLink.textContent = "← Back to walk";
+                }
+            } catch (error) {
+                // Keep the default All galleries destination if the parameter is invalid.
+            }
+        })();
+    </script>
+
+
+</body>
+</html>

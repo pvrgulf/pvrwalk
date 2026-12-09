@@ -5,13 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Gallery Maintenance — Cambo Walks</title>
     <link rel="stylesheet" href="gallery.css">
-    <link rel="stylesheet" href="maintenance.css">
+    <link rel="stylesheet" href="maintenance.css?v=3">
 </head>
 <body>
 <main class="gallery-page" id="maintenance-main" hidden>
     <header class="gallery-header"><div><p class="maintenance-kicker">Garden Galleries</p><h1>Gallery Maintenance</h1></div><a href="index.html" class="gallery-back">Back to Galleries</a></header>
     <p>On your laptop, double-click <strong>start-local-site.bat</strong> in the website’s main folder to open the local website. The Maintenance button appears only on that local address. To add a gallery, create a folder inside <strong>galleries</strong>, add its photos, then run <strong>build-galleries.bat</strong> from File Explorer. The builder creates the gallery’s details file for you. New galleries and galleries with changed photos appear at the top until their details are reviewed. Choose one to edit its own file.</p>
     <p class="maintenance-help">The page cannot save directly into your folders. After downloading <code>gallery.json</code>, use File Explorer to move it into that gallery’s folder and replace the older file. Run <strong>build-galleries.bat</strong> by double-clicking it in File Explorer; it cannot be run from the website. Then refresh Garden Galleries to see your changes. Categories added to gallery details appear in the list after you run the builder and refresh this page.</p>
+    <p class="maintenance-help">To change the order of photos in a gallery, use the <strong>Move up</strong> and <strong>Move down</strong> buttons beside the photo previews. Download the gallery details and replace that gallery’s <code>gallery.json</code>, then run <strong>build-galleries.bat</strong>.</p>
+    <section class="category-order-panel" aria-labelledby="category-order-heading">
+        <h2 id="category-order-heading">Order the gallery categories</h2>
+        <p>Use the arrows to set the order visitors see on Garden Galleries. Download the order file, save it as <code>galleries/category-order.json</code>, then run <strong>build-galleries.bat</strong> from File Explorer.</p>
+        <ol id="category-order-list" aria-label="Gallery category order"><li>Loading categories…</li></ol>
+        <div class="category-order-download-row">
+            <button type="button" id="download-category-order" class="maintenance-download" disabled>Download category order</button>
+            <span id="category-order-status" role="status"></span>
+        </div>
+    </section>
     <div class="maintenance-controls">
         <label>Show category <select id="category-filter"><option value="">All categories</option></select></label>
         <button type="button" id="reload-list">Refresh list</button>
@@ -27,6 +37,6 @@
     <p>This page is available from the local website on your computer.</p>
     <a href="index.html" class="gallery-back">Back to Galleries</a>
 </main>
-<script src="maintenance-access.js"></script>
+<script src="maintenance-access.js?v=3"></script>
 </body>
 </html>
