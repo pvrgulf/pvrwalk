@@ -329,7 +329,7 @@ def gallery_page(folder, photos, settings, gallery_data):
     <title>{escape(title)} — Cambo Walks</title>
 
     <link rel="stylesheet" href="../gallery.css?v=7">
-    <link rel="stylesheet" href="../../assets/css/lightbox.css">
+    <link rel="stylesheet" href="../../assets/css/lightbox.css?v=2">
 </head>
 
 <body>

@@ -707,12 +707,17 @@ h3 {
 	border-radius: 14px;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+	cursor: pointer;
 }
 .poi-card:hover,
 .poi-card:focus-within {
 	transform: translateY(-3px);
 	border-color: #16852b;
 	box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
+}
+.poi-card:focus-visible {
+	outline: 3px solid #16852b;
+	outline-offset: 3px;
 }
 .poi-cover {
 	display: block;
@@ -724,10 +729,6 @@ h3 {
 	height: 118px;
 	object-fit: contain;
 	background: #f3f7f1;
-	transition: transform 0.25s;
-}
-.poi-cover:hover img {
-	transform: scale(1.035);
 }
 .poi-body {
 	display: flex;

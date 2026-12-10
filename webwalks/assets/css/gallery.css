@@ -78,8 +78,10 @@ body {
 	justify-content: center;
 }
 .gallery-dialog img {
+	width: 90vw;
+	height: 84vh;
 	max-width: 90vw;
-	max-height: 88vh;
+	max-height: 84vh;
 	object-fit: contain;
 }
 .gallery-dialog button {
@@ -124,8 +126,10 @@ body {
 		font-size: 0.88rem;
 	}
 	.gallery-dialog img {
+		width: 96vw;
+		height: 78vh;
 		max-width: 96vw;
-		max-height: 84vh;
+		max-height: 78vh;
 	}
 	.gallery-dialog button {
 		width: 42px;

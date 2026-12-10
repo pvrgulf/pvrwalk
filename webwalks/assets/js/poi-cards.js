@@ -21,6 +21,9 @@
             const card = document.createElement("article");
             card.className = "poi-card";
             card.id = "poi-" + (index + 1);
+            card.tabIndex = 0;
+            card.setAttribute("role", "group");
+            card.setAttribute("aria-label", "Gallery: " + (details.title || poi.galleryId) + ". Press Enter to open.");
 
             const coverBox = document.createElement("div");
             coverBox.className = "poi-cover";
@@ -43,13 +46,25 @@
             link.className = "gallery-link";
             link.href = new URL("index.html", folderUrl).href;
             link.textContent = "View Gallery →";
-            link.addEventListener("click", event => {
-                event.preventDefault();
+            function openGallery() {
                 const returnUrl = new URL(window.location.href);
                 returnUrl.hash = card.id;
                 const destination = new URL(link.href);
                 destination.searchParams.set("returnTo", returnUrl.href);
                 window.location.href = destination.href;
+            }
+            link.addEventListener("click", event => {
+                event.preventDefault();
+                openGallery();
+            });
+            card.addEventListener("click", event => {
+                if (event.target.closest("a, button")) return;
+                openGallery();
+            });
+            card.addEventListener("keydown", event => {
+                if (event.target !== card || (event.key !== "Enter" && event.key !== " ")) return;
+                event.preventDefault();
+                openGallery();
             });
             body.append(title, description, link);
             card.append(coverBox, body);
