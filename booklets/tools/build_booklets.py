@@ -371,7 +371,7 @@ def reader_html(title, page_count, print_pdf_name):
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{html.escape(title)} — Cambo Walks</title>
-    <link rel="stylesheet" href="../../style.css?v=2">
+    <link rel="stylesheet" href="../../style.css?v=3">
     <style>
 {desktop_state_css(page_count)}
 {mobile_state_css(page_count)}
@@ -436,9 +436,12 @@ def library_html(booklets):
     for title, slug, page_count in booklets:
         cards.append(f"""
         <a class="booklet-button" href="books/{slug}/index.html">
-            <span class="booklet-title">{html.escape(title)}</span>
-            <span class="booklet-meta">{page_count} pages</span>
-            <span class="booklet-arrow">→</span>
+            <img class="booklet-cover" src="books/{slug}/page-001.webp" alt="Cover of {html.escape(title, quote=True)} booklet">
+            <span class="booklet-card-copy">
+                <span class="booklet-title">{html.escape(title)}</span>
+                <span class="booklet-meta">{page_count} pages</span>
+            </span>
+            <span class="booklet-arrow" aria-hidden="true">→</span>
         </a>
 """)
 
@@ -448,8 +451,8 @@ def library_html(booklets):
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cambo Walks — Booklets</title>
-    <link rel="stylesheet" href="style.css?v=2">
-    <link rel="stylesheet" href="../assets/css/library.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="../assets/css/library.css?v=6">
 </head>
 <body class="library-page">
     <header class="site-header">

@@ -567,7 +567,7 @@ h3 {
 	font-size: 0.88rem;
 	line-height: 1.5;
 }
-.gallery-link {
+.feature-body .gallery-link {
 	align-self: flex-start;
 	margin-top: 0.6rem;
 	padding: 0;
@@ -578,7 +578,7 @@ h3 {
 	font-size: 0.86rem;
 	cursor: pointer;
 }
-.gallery-link:hover {
+.feature-body .gallery-link:hover {
 	text-decoration: underline;
 }
 .lightbox {
@@ -703,9 +703,16 @@ h3 {
 	flex-direction: column;
 	overflow: hidden;
 	background: #fff;
-	border: 1px solid #e0e8dc;
-	border-radius: 9px;
-	box-shadow: 0 2px 8px #0000000d;
+	border: 2px solid #8da38b;
+	border-radius: 14px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.poi-card:hover,
+.poi-card:focus-within {
+	transform: translateY(-3px);
+	border-color: #16852b;
+	box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
 }
 .poi-cover {
 	display: block;
@@ -738,7 +745,7 @@ h3 {
 	font-size: 0.92rem;
 	line-height: 1.5;
 }
-.gallery-link {
+.poi-body .gallery-link {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -757,7 +764,7 @@ h3 {
 	text-decoration: none;
 }
 
-.gallery-link:hover {
+.poi-body .gallery-link:hover {
 	background: var(--walk-dark-green);
 	border-color: var(--walk-dark-green);
 	color: #fff;
@@ -769,9 +776,6 @@ h3 {
 	color: var(--walk-dark-green);
 	font-weight: 400;
 	text-decoration: none;
-}
-.gallery-note {
-	font-weight: 400;
 }
 .single-photo {
 	cursor: zoom-in;

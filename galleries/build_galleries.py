@@ -328,7 +328,7 @@ def gallery_page(folder, photos, settings, gallery_data):
 
     <title>{escape(title)} — Cambo Walks</title>
 
-    <link rel="stylesheet" href="../gallery.css">
+    <link rel="stylesheet" href="../gallery.css?v=7">
     <link rel="stylesheet" href="../../assets/css/lightbox.css">
 </head>
 
@@ -434,12 +434,12 @@ def main_gallery_page(galleries):
 
     <title>Garden Galleries — Cambo Walks</title>
 
-    <link rel="stylesheet" href="gallery.css?v=2">
+    <link rel="stylesheet" href="gallery.css?v=7">
 </head>
 
 <body>
 
-    <main class="gallery-page">
+    <main class="gallery-page gallery-index-page">
 
         <header class="gallery-header">
 

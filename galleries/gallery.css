@@ -31,8 +31,10 @@ body {
 
 .gallery-header h1 {
 	margin: 0;
+	color: #245b2c;
+	font-family: Arial, Helvetica, sans-serif;
 	font-size: clamp(1.7rem, 4vw, 2.5rem);
-	font-weight: 500;
+	font-weight: 700;
 }
 
 /* =========================================
@@ -80,24 +82,45 @@ body {
 }
 
 .gallery-header-actions { display:flex; align-items:center; gap:10px; }
-.gallery-category { margin: 2rem 0 1rem; color: #245b2c; font-size: 1.4rem; }
+.gallery-category {
+	margin: 2rem 0 1rem;
+	padding-top: 1rem;
+	border-top: 2px solid #8da38b;
+	color: #245b2c;
+	font-size: 2.1rem;
+}
 
-.gallery-card {
+.gallery-index-page section:first-of-type .gallery-category {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.gallery-card,
+.gallery-photo {
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
 	background: #fff;
-	color: #292929;
-	text-decoration: none;
-	border-radius: 5px;
+	border: 2px solid #8da38b;
+	border-radius: 14px;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 	transition:
 		transform 0.2s ease,
-		box-shadow 0.2s ease;
+		box-shadow 0.2s ease,
+		border-color 0.2s ease;
 }
 
-.gallery-card:hover {
+.gallery-card {
+	color: #292929;
+	text-decoration: none;
+}
+
+.gallery-card:hover,
+.gallery-card:focus-visible,
+.gallery-photo:hover,
+.gallery-photo:focus-visible {
 	transform: translateY(-3px);
+	border-color: #16852b;
 	box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
 }
 
@@ -112,6 +135,7 @@ body {
 	padding: 13px 14px 4px;
 	font-size: 1.1rem;
 	font-weight: 600;
+	text-align: center;
 }
 
 .gallery-card small {
@@ -121,10 +145,12 @@ body {
 }
 
 .gallery-card .gallery-photo-count {
+	display: block;
 	padding: 0 14px 5px;
 	color: #245b2c;
 	font-size: 0.82rem;
 	font-weight: 700;
+	text-align: center;
 }
 
 /* =========================================
@@ -138,22 +164,8 @@ body {
 }
 
 .gallery-photo {
-	display: flex;
-	flex-direction: column;
-	overflow: hidden;
-	background: #fff;
 	color: #333;
 	text-decoration: none;
-	border-radius: 4px;
-	box-shadow: 0 2px 7px rgba(0, 0, 0, 0.1);
-	transition:
-		transform 0.2s ease,
-		box-shadow 0.2s ease;
-}
-
-.gallery-photo:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 5px 12px rgba(0, 0, 0, 0.16);
 }
 
 .gallery-photo img {
