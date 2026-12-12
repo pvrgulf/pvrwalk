@@ -1,5 +1,6 @@
 from pathlib import Path
 import html
+import json
 import re
 import shutil
 import sys
@@ -474,6 +475,29 @@ def library_html(booklets):
 """
 
 
+def walk_generated_booklets():
+    records = []
+    for folder in BOOK_DIR.iterdir():
+        if not folder.is_dir():
+            continue
+        marker = folder / ".walk-booklet.json"
+        if not marker.is_file():
+            continue
+        try:
+            data = json.loads(marker.read_text(encoding="utf-8"))
+            title = data["title"]
+            slug = data["slug"]
+            page_count = int(data["pageCount"])
+        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+            print(f"Warning: ignored invalid walk booklet marker: {marker}")
+            continue
+        if slug != folder.name or not title or page_count < 1:
+            print(f"Warning: ignored mismatched walk booklet marker: {marker}")
+            continue
+        records.append((title, slug, page_count))
+    return records
+
+
 def main():
     PDF_DIR.mkdir(exist_ok=True)
     BOOK_DIR.mkdir(exist_ok=True)
@@ -485,7 +509,9 @@ def main():
         print("Nothing was changed; existing booklet output has been left intact.")
         return
 
+    walk_books = walk_generated_booklets()
     expected_slugs = {slugify(pdf.stem) for pdf in pdfs}
+    expected_slugs.update(slug for _, slug, _ in walk_books)
     removed = []
 
     for existing in BOOK_DIR.iterdir():
@@ -534,10 +560,14 @@ def main():
 
         books.append((title, slug, page_count))
 
+    books.extend(walk_books)
+    books.sort(key=lambda item: item[1])
     INDEX.write_text(library_html(books), encoding="utf-8")
 
     print()
-    print(f"Built {len(books)} booklet(s).")
+    print(f"Built {len(pdfs)} PDF booklet(s).")
+    if walk_books:
+        print(f"Preserved {len(walk_books)} walk-generated booklet(s) without rebuilding them.")
     print(f"Open: {INDEX}")
     print("Original PDFs and A5 booklet-print PDFs copied into each book folder.")
     print("Runtime viewer uses no JavaScript.")
