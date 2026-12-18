@@ -14,6 +14,7 @@ TEMP_DIR = ROOT / "tmp" / "pdfs"
 SOURCE_PDF_TEMP_DIR = ROOT / "tmp" / "walk-booklet-source"
 
 PAGE_W, PAGE_H = 420, 595
+BOOKLET_PAGE_COUNT = 10
 MARGIN = 28
 GREEN = (0.12, 0.30, 0.19)
 GREEN_MID = (0.25, 0.43, 0.29)
@@ -188,7 +189,7 @@ def base_page(document, number, booklet_code, section, title, subtitle=None):
     page.draw_line((MARGIN, 112), (PAGE_W - MARGIN, 112), color=MOSS, width=1)
     page.draw_line((MARGIN, PAGE_H - 34), (PAGE_W - MARGIN, PAGE_H - 34), color=MOSS, width=0.8)
     page.insert_text((MARGIN, PAGE_H - 19), f"{booklet_code}  |  CAMBO HEALTH WALKS", fontfile=str(FONT_BOLD), fontsize=7, color=MUTED)
-    page.insert_text((PAGE_W - MARGIN - 24, PAGE_H - 19), f"{number:02d} / 08", fontfile=str(FONT_REG), fontsize=7, color=MUTED)
+    page.insert_text((PAGE_W - MARGIN - 24, PAGE_H - 19), f"{number:02d} / {BOOKLET_PAGE_COUNT:02d}", fontfile=str(FONT_REG), fontsize=7, color=MUTED)
     return page
 
 
@@ -229,6 +230,9 @@ def build(walk_dir, booklet_code):
 
     title_node = require_node(root.find(tag="h1"), "walk heading")
     title = title_node.text()
+    # Keep the established 01B collection title and URL while refreshing it from 01A.
+    if walk_code == "01A" and booklet_code.upper() == "01B":
+        title = "Cambo Woodlands Circular Walk"
     safe_title = re.sub(r'[<>:"/\\|?*]', "-", title).strip(" .")
     pdf_path = SOURCE_PDF_TEMP_DIR / f"{booklet_code} - {safe_title}.pdf"
     hero_intro = require_node(root.find(class_name="hero-intro"), "walk introduction").text()
@@ -307,7 +311,7 @@ def build(walk_dir, booklet_code):
                         fontfile=str(FONT_BOLD), fontsize=8.5, color=WHITE, overlay=True)
 
     # 2. Route at a glance.
-    page = base_page(doc, 2, booklet_code, "THE ROUTE", "The walk at a glance", "A quick guide before you set off.")
+    page = base_page(doc, 2, booklet_code, "THE ROUTE", "The Walk at a Glance", "A quick guide before you set off.")
     card_y, card_h = 126, 61
     card_w = (PAGE_W - 2 * MARGIN - 18) / 3
     for i, (value, label) in enumerate(zip(fact_values, fact_labels)):
@@ -322,6 +326,16 @@ def build(walk_dir, booklet_code):
     draw_label(page, "ABOUT THIS WALK", MARGIN, y, size=8)
     for paragraph in summary_paras:
         y = draw_para(page, paragraph, MARGIN, y + 5, summary_width, size=8.6, leading=11.7, max_y=440)
+    draw_label(page, "FEATURES TO LOOK OUT FOR", MARGIN, y + 4, size=7.5)
+    if walk_code == "01A":
+        feature_summary = "Notice the rock formations and tree roots in Cambo Den, then look for the badger sett and otter holt beside the burn."
+    elif gallery_cards:
+        feature_summary = "Look out for " + ", ".join(card[0] for card in gallery_cards[:3]) + "."
+    else:
+        feature_summary = "Enjoy the features and views along the route."
+    draw_para(page,
+              feature_summary,
+              MARGIN, y + 8, summary_width, size=7.8, leading=10.1, max_y=450)
     draw_label(page, "ROUTE MAP", 243, 208, size=8)
     fit_image(page, map_path, pymupdf.Rect(238, 215, PAGE_W - MARGIN, 451), border=MOSS, radius=5)
     draw_callout(page, pymupdf.Rect(MARGIN, 464, PAGE_W - MARGIN, 535), "A route to follow at your own pace",
@@ -329,126 +343,148 @@ def build(walk_dir, booklet_code):
                  fill=GREEN_MID, size=8.4)
     page.insert_text((MARGIN, 552), "Keep the map close as you follow the route.", fontfile=str(FONT_BOLD), fontsize=8, color=GREEN)
 
-    # Route instructions are split by text length to keep both stages balanced.
-    split_at = 1
-    accumulated = 0
+    # Split the original route paragraphs into two continuous halves without rewriting them.
     target_length = sum(len(text) for text in directions) / 2
-    for index, paragraph in enumerate(directions[:-1], start=1):
-        accumulated += len(paragraph)
-        if accumulated >= target_length:
-            split_at = index
-            break
-
-    # Route instructions taken directly from the Walk Details description.
+    split_at = (min(range(1, len(directions)),
+                    key=lambda boundary: abs(sum(len(text) for text in directions[:boundary]) - target_length))
+                if len(directions) > 1 else len(directions))
     stages = [
-        ("THE FIRST STAGE", "From the start", directions[:split_at]),
-        ("THE SECOND STAGE", "Continue and return", directions[split_at:]),
+        (3, "THE FIRST HALF", "From the Start", directions[:split_at]),
+        (4, "THE SECOND HALF", "To the end", directions[split_at:]),
     ]
-    for page_number, (eyebrow, heading, paragraphs) in enumerate(stages, start=3):
-        page = base_page(doc, page_number, booklet_code, eyebrow, heading, "Follow the route map alongside these written directions.")
+    for page_number, eyebrow, heading, paragraphs in stages:
+        page = base_page(doc, page_number, booklet_code, eyebrow, heading,
+                         "Follow the route map alongside these written directions.")
         y = 133
-        for index, paragraph in enumerate(paragraphs):
-            # Break long stages into comfortable reading blocks.
+        for paragraph in paragraphs:
             y = draw_para(page, paragraph, MARGIN, y, PAGE_W - 2 * MARGIN,
-                          size=10.9 if page_number == 3 else 10.3,
-                          leading=15 if page_number == 3 else 14.1, max_y=492)
+                          size=9.8, leading=13.5, max_y=525)
             y += 7
-        if page_number == 3 and y < 420:
-            photo = ROOT / "webwalks" / "shared" / "images" / "cambo-burn-cast-iron-bridge.jpg"
-            image_top = max(y + 12, 355)
-            fit_image(page, photo, pymupdf.Rect(MARGIN, image_top, PAGE_W - MARGIN, 535), border=MOSS, radius=6)
-            page.insert_text((MARGIN + 5, 545), "A footbridge on the Cambo Estate", fontfile=str(FONT_REG), fontsize=7.5, color=MUTED)
 
-    # 5. Short context from the estate information already included on Walk Details.
-    page = base_page(doc, 5, booklet_code, "THE PLACE", "The estate behind the route", "A little context from the Cambo Estate information on the walk page.")
-    history_text = section_excerpt("History")
-    garden_text = section_excerpt("The Walled Garden")
-    burn_text = section_excerpt("The Cambo Burn")
-    burn_sentences = re.split(r"(?<=[.!?])\s+", burn_text)
-    burn_summary = burn_sentences[0] if burn_sentences else burn_text
-    if len(burn_sentences) > 1 and len(burn_summary) + len(burn_sentences[1]) < 250:
-        burn_summary += " " + burn_sentences[1]
-    gap = 12
-    card_w = (PAGE_W - 2 * MARGIN - gap) / 2
-    for i, (label, body, photo_name) in enumerate([
-        ("A family estate", history_text, "cambo-estate-snowdrops.jpg"),
-        ("The Walled Garden", garden_text, "cambo-estate-garden-path.jpg"),
-    ]):
-        sentences = re.split(r"(?<=[.!?])\s+", body)
-        short_body = sentences[0] if sentences else body
-        if len(sentences) > 1 and len(short_body) + len(sentences[1]) < 235:
-            short_body += " " + sentences[1]
-        rect = pymupdf.Rect(MARGIN + i * (card_w + gap), 141, MARGIN + i * (card_w + gap) + card_w, 374)
-        page.draw_rect(rect, color=PAPER, fill=PAPER, radius=0.035)
-        fit_image(page, ROOT / "webwalks" / "shared" / "images" / photo_name,
-                  pymupdf.Rect(rect.x0 + 9, rect.y0 + 9, rect.x1 - 9, rect.y0 + 97), border=MOSS, radius=5)
-        page.insert_text((rect.x0 + 11, rect.y0 + 116), label, fontfile=str(FONT_BOLD), fontsize=10, color=GREEN)
-        draw_para(page, short_body, rect.x0 + 11, rect.y0 + 123, rect.width - 22, size=7.8,
-                  leading=10.5, color=INK, max_y=rect.y1 - 8)
-    # The burn text includes the six historic bridges, linking this feature to the route.
-    lower = pymupdf.Rect(MARGIN, 389, PAGE_W - MARGIN, 526)
-    page.draw_rect(lower, color=(0.91, 0.93, 0.86), fill=(0.91, 0.93, 0.86), radius=0.03)
-    burn_photo = ROOT / "webwalks" / "shared" / "images" / "cambo-burn-cast-iron-bridge.jpg"
-    fit_image(page, burn_photo, pymupdf.Rect(lower.x0 + 9, lower.y0 + 9, lower.x0 + 133, lower.y1 - 9), border=MOSS, radius=5)
-    page.insert_text((lower.x0 + 146, lower.y0 + 25), "CAMBO BURN AND ITS BRIDGES", fontfile=str(FONT_BOLD), fontsize=8, color=GREEN)
-    draw_para(page, burn_summary, lower.x0 + 146, lower.y0 + 31, lower.width - 158,
-              size=8, leading=11.3, max_y=lower.y1 - 7)
+    page = base_page(doc, 5, booklet_code, "PLAN AHEAD", "A Comfortable, Careful Walk")
+    y = 133
+    for title_text, elements in [("SAFETY CONSIDERATIONS", safety),
+                                 ("PATHWAY CONDITIONS", path_info),
+                                 ("WEATHER CONSIDERATIONS", weather)]:
+        draw_label(page, title_text, MARGIN, y, size=8)
+        y += 7
+        for item in elements:
+            y = draw_para(page, item.text(), MARGIN, y, PAGE_W - 2 * MARGIN,
+                          size=8.8, leading=12.2, max_y=535)
+        y += 10
 
-    # 6. Photo-linked points of interest from this walk's own POI list.
-    page = base_page(doc, 6, booklet_code, "POINTS OF INTEREST", "Photo features linked to this walk")
+    page = base_page(doc, 6, booklet_code, "WALK FEATURES", "Photos of features from this walk")
     if gallery_cards:
         gap = 10
         columns = min(3, len(gallery_cards))
         cw = (PAGE_W - 2 * MARGIN - gap * (columns - 1)) / columns
-        row_height = 234
         for i, (name, description, image) in enumerate(gallery_cards[:3]):
             x = MARGIN + i * (cw + gap)
-            rect = pymupdf.Rect(x, 143, x + cw, 143 + row_height)
+            rect = pymupdf.Rect(x, 143, x + cw, 413)
             draw_image_card(page, rect, image, name,
-                            description or "A photo collection linked from this walk's Points of Interest section.")
-        if len(gallery_cards) > 3:
-            draw_para(page, f"This walk also links {len(gallery_cards) - 3} more photo galleries. See its Walk Details page for the complete list.",
-                      MARGIN, 393, PAGE_W - 2 * MARGIN, size=8.8, color=MUTED)
+                            description or "A photo feature linked to this walk.")
     else:
-        draw_callout(page, pymupdf.Rect(MARGIN, 143, PAGE_W - MARGIN, 219), "No photo galleries are linked yet",
-                     "The walk's route directions and map are included in this booklet. Add points of interest to the walk when suitable galleries are available.",
+        draw_callout(page, pymupdf.Rect(MARGIN, 143, PAGE_W - MARGIN, 219),
+                     "No photo galleries are linked yet",
+                     "This walk has no linked photo galleries.",
                      fill=(0.87, 0.91, 0.81), title_color=GREEN, body_color=INK, size=8.5)
 
-    # 7. Safety, access, weather and group information from the walk page.
-    page = base_page(doc, 7, booklet_code, "PLAN AHEAD", "A comfortable, careful walk", "Use these notes to plan for the conditions along this walk.")
-    y = 133
-    for title_text, elements in [("SAFETY", safety), ("PATH CONDITIONS", path_info), ("WEATHER", weather)]:
-        draw_label(page, title_text, MARGIN, y, size=8)
-        y += 7
-        for item in elements:
-            y = draw_para(page, item.text(), MARGIN, y, PAGE_W - 2 * MARGIN, size=8.8, leading=12.2, max_y=389)
-        y += 11
-    # A final inclusion note stays in sync with the walk's shared group description.
-    about_summary = " ".join(about[index].text() for index in (0, 2) if index < len(about))
-    if not about_summary:
-        about_summary = "This booklet follows the walk information provided on the Cambo Walk Details website. Check the website for current information."
-    draw_callout(page, pymupdf.Rect(MARGIN, 408, PAGE_W - MARGIN, 500), "About the Cambo walks",
-                 about_summary, fill=GREEN, size=7.5)
+    estate_path = ROOT / "webwalks" / "shared" / "cambo-estate-background.html"
+    estate_parser = WalkParser()
+    estate_parser.feed(estate_path.read_text(encoding="utf-8"))
+    estate_root = estate_parser.root
+    estate_paragraphs = [node.text() for node in estate_root.find_all(tag="p") if node.text()]
+    estate_list = [node.text() for node in estate_root.find_all(tag="li") if node.text()]
 
-    # 8. Back page with an image and source-of-truth note for future revisions.
+    page = base_page(doc, 7, booklet_code, "THE PLACE", "The Estate behind the route")
+    y = 133
+    for heading_text, paragraph in [
+        ("HISTORY", estate_paragraphs[0]),
+        ("THE WALLED GARDEN", estate_paragraphs[1]),
+        ("THE WALLED GARDEN", estate_paragraphs[2]),
+        ("THE WALLED GARDEN", estate_paragraphs[3]),
+    ]:
+        draw_label(page, heading_text, MARGIN, y, size=8)
+        y += 7
+        y = draw_para(page, paragraph, MARGIN, y, PAGE_W - 2 * MARGIN,
+                      size=7.8, leading=10.2, max_y=535)
+        y += 4
+    estate_image_y = max(y + 12, 395)
+    estate_photos = [
+        "cambo-estate-waterfall.jpg",
+        "cambo-estate-garden-path.jpg",
+        "cambo-estate-snowdrops.jpg",
+    ]
+    photo_gap = 8
+    photo_width = (PAGE_W - 2 * MARGIN - 2 * photo_gap) / 3
+    for index, photo_name in enumerate(estate_photos):
+        x = MARGIN + index * (photo_width + photo_gap)
+        fit_image(page, ROOT / "webwalks" / "shared" / "images" / photo_name,
+                  pymupdf.Rect(x, estate_image_y, x + photo_width, estate_image_y + 86), border=MOSS, radius=4)
+
+    page = base_page(doc, 8, booklet_code, "THE PLACE", "The Estate behind the route (continued)")
+    y = 133
+    for heading_text, paragraph in [
+        ("THE CAMBO BURN AND HEAT EXCHANGER", estate_paragraphs[4]),
+        ("THE CAMBO BURN AND HEAT EXCHANGER", estate_paragraphs[5]),
+    ]:
+        draw_label(page, heading_text, MARGIN, y, size=7.5)
+        y += 6
+        y = draw_para(page, paragraph, MARGIN, y, PAGE_W - 2 * MARGIN,
+                      size=7.5, leading=9.7, max_y=530)
+        y += 3
+    for item in estate_list:
+        y = draw_para(page, "- " + item, MARGIN + 8, y, PAGE_W - 2 * MARGIN - 8,
+                      size=7.3, leading=9.2, max_y=530)
+    y = draw_para(page, estate_paragraphs[6], MARGIN, y + 3, PAGE_W - 2 * MARGIN,
+                  size=7.5, leading=9.7, max_y=535)
+    burn_image_y = max(y + 10, 390)
+    fit_image(page, ROOT / "webwalks" / "shared" / "images" / "cambo-burn-cast-iron-bridge.jpg",
+              pymupdf.Rect(MARGIN, burn_image_y, PAGE_W - MARGIN, burn_image_y + 112), border=MOSS, radius=5)
+
+    page = base_page(doc, 9, booklet_code, "THE PLACE", "The Estate behind the route (continued)")
+    y = 133
+    for heading_text, paragraph in [
+        ("OFF GRID TRAVEL", estate_paragraphs[7]),
+        ("OFF GRID TRAVEL", estate_paragraphs[8]),
+        ("GREEN STANDARDS", estate_paragraphs[9]),
+    ]:
+        draw_label(page, heading_text, MARGIN, y, size=8)
+        y += 7
+        y = draw_para(page, paragraph, MARGIN, y, PAGE_W - 2 * MARGIN,
+                      size=8.1, leading=10.8, max_y=435)
+        y += 4
+    cabin_photos = ["cambo-hideaway-cabin.jpg", "cambo-bothy-cabin.jpg"]
+    cabin_gap = 10
+    cabin_width = (PAGE_W - 2 * MARGIN - cabin_gap) / 2
+    cabin_image_y = max(y + 12, 330)
+    for index, photo_name in enumerate(cabin_photos):
+        x = MARGIN + index * (cabin_width + cabin_gap)
+        fit_image(page, ROOT / "webwalks" / "shared" / "images" / photo_name,
+                  pymupdf.Rect(x, cabin_image_y, x + cabin_width, cabin_image_y + 105), border=MOSS, radius=5)
+
     page = doc.new_page(width=PAGE_W, height=PAGE_H)
     page.draw_rect(page.rect, color=CREAM, fill=CREAM)
     page.draw_rect(pymupdf.Rect(0, 0, PAGE_W, 8), color=GREEN, fill=GREEN)
     page.insert_text((MARGIN, 47), "CAMBO HEALTH WALKS", fontfile=str(FONT_BOLD), fontsize=9, color=GOLD)
-    page.insert_textbox(pymupdf.Rect(MARGIN, 61, PAGE_W - MARGIN, 118), "A walk to enjoy at your own pace", fontfile=str(FONT_BOLD), fontsize=21, color=GREEN)
+    page.insert_textbox(pymupdf.Rect(MARGIN, 61, PAGE_W - MARGIN, 118),
+                        "A Walk to Enjoy", fontfile=str(FONT_BOLD), fontsize=21, color=GREEN)
     burn_photo = ROOT / "webwalks" / "shared" / "images" / "cambo-burn-cast-iron-bridge.jpg"
     fit_image(page, burn_photo, pymupdf.Rect(MARGIN, 142, PAGE_W - MARGIN, 355), border=MOSS, radius=8)
     y = 384
-    y = draw_para(page, f"This booklet accompanies Walk Details {walk_code}. The website has the route information and linked photographs for this walk.", MARGIN, y, PAGE_W - 2 * MARGIN, size=10, leading=14)
-    y = draw_para(page, "Please check the Walk Details page for the latest route notes before setting out.", MARGIN, y + 4, PAGE_W - 2 * MARGIN, size=10, color=GREEN, bold=True, leading=14)
+    y = draw_para(page,
+        "This booklet brings together the route, features and practical notes for a walk through Cambo Woodlands, Cambo Den and around the Walled Garden.",
+        MARGIN, y, PAGE_W - 2 * MARGIN, size=10, leading=14)
+    draw_para(page, "For more Cambo walks, visit pvrwalk.co.uk.", MARGIN, y + 4,
+              PAGE_W - 2 * MARGIN, size=10, color=GREEN, bold=True, leading=14)
     page.draw_line((MARGIN, 529), (PAGE_W - MARGIN, 529), color=MOSS, width=1)
-    page.insert_text((MARGIN, 551), f"{title}  |  Booklet {booklet_code}", fontfile=str(FONT_BOLD), fontsize=8, color=MUTED)
-    page.insert_text((MARGIN, 570), "Prepared from the Walk Details page and its linked photo galleries.", fontfile=str(FONT_REG), fontsize=7.4, color=MUTED)
+    page.insert_text((MARGIN, 551), f"{title}  |  Booklet {booklet_code}",
+                     fontfile=str(FONT_BOLD), fontsize=8, color=MUTED)
 
     doc.set_metadata({
         "title": f"{booklet_code} - {title}",
         "author": "Cambo Health Walks",
-        "subject": f"Companion booklet generated from Walk Details {walk_code}",
+        "subject": f"Cambo Health Walks booklet {booklet_code}",
         "producer": "Cambo Walks booklet builder",
     })
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
