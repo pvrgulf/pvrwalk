@@ -426,7 +426,7 @@ def reader_html(title, page_count, print_pdf_name):
             {''.join(mobile_controls)}
         </div>
     </main>
-    <script defer src="../../../assets/js/media-player.js?v=1"></script>
+    <script defer src="../../../assets/js/media-player.js?v=3"></script>
 </body>
 </html>
 '''

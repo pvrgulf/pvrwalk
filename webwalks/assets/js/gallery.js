@@ -1,7 +1,7 @@
 const galleryScriptUrl = document.currentScript && document.currentScript.src;
 if (galleryScriptUrl) {
 	const mediaPlayer = document.createElement("script");
-	mediaPlayer.src = new URL("../../../assets/js/media-player.js?v=1", galleryScriptUrl).href;
+	mediaPlayer.src = new URL("../../../assets/js/media-player.js?v=3", galleryScriptUrl).href;
 	document.head.append(mediaPlayer);
 }
 
