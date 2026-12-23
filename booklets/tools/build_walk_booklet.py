@@ -480,6 +480,8 @@ def build(walk_dir, booklet_code):
     page.draw_line((MARGIN, 529), (PAGE_W - MARGIN, 529), color=MOSS, width=1)
     page.insert_text((MARGIN, 551), f"{title}  |  Booklet {booklet_code}",
                      fontfile=str(FONT_BOLD), fontsize=8, color=MUTED)
+    page.insert_text((MARGIN, 571), "© 2026 P. Reynolds",
+                     fontfile=str(FONT_REG), fontsize=7.4, color=MUTED)
 
     doc.set_metadata({
         "title": f"{booklet_code} - {title}",

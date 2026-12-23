@@ -3,7 +3,7 @@
   "description": "",
   "category": "Walk Pictures",
   "cover": "Three Bridges.JPEG",
-  "_needsReview": false,
+  "_needsReview": true,
   "photos": [
     {
       "file": "Coffee after a walk!.jpg",
@@ -32,6 +32,14 @@
       "alt": "Wooden footbridge",
       "description": "",
       "_fileStamp": "2245899:1796766770000000000"
+    },
+    {
+      "file": "Monday Walk.png",
+      "title": "Monday walk",
+      "alt": "Monday walk",
+      "description": "",
+      "_fileStamp": "1301874:1791551867029894100"
     }
-  ]
+  ],
+  "_maintenanceStatus": "photos-changed"
 }

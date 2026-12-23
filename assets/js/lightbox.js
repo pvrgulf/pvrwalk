@@ -4,6 +4,13 @@
 
 // Create lightbox HTML automatically
 
+const lightboxScriptUrl = document.currentScript && document.currentScript.src;
+if (lightboxScriptUrl) {
+	const mediaPlayer = document.createElement("script");
+	mediaPlayer.src = new URL("media-player.js?v=1", lightboxScriptUrl).href;
+	document.head.append(mediaPlayer);
+}
+
 document.body.insertAdjacentHTML(
 	"beforeend",
 	`

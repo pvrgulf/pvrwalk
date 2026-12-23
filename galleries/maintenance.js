@@ -76,10 +76,19 @@
     function reorderPhoto(data, index, direction) {
         const target = index + direction;
         if (target < 0 || target >= data.photos.length) return;
+        const movedPhotoFile = data.photos[index].file;
         [data.photos[index], data.photos[target]] = [data.photos[target], data.photos[index]];
-        const scrollTop = window.scrollY;
         renderEditor(data);
-        window.requestAnimationFrame(() => window.scrollTo(0, scrollTop));
+        window.requestAnimationFrame(() => {
+            const photoBlock = Array.from(editor.querySelectorAll(".maintenance-photo"))
+                .find(block => block.dataset.photoFile === movedPhotoFile);
+            if (photoBlock) {
+                const buttons = Array.from(photoBlock.querySelectorAll(".photo-sequence-actions button"));
+                const focusTarget = buttons.find(button => Number(button.dataset.moveDirection) === direction && !button.disabled)
+                    || buttons.find(button => !button.disabled);
+                if (focusTarget) focusTarget.focus();
+            }
+        });
         status.textContent = "Photo order changed. Download the gallery details, replace gallery.json, then run build-galleries.bat.";
     }
 
@@ -121,16 +130,19 @@
         coverLabel.append(cover); general.append(coverLabel); form.append(general);
         (data.photos || []).forEach((photo, index) => {
             const photoBlock = document.createElement("div"); photoBlock.className = "maintenance-photo";
+            photoBlock.dataset.photoFile = photo.file;
             const divider = document.createElement("hr"); divider.className = "photo-divider"; photoBlock.append(divider);
             const sequenceRow = document.createElement("div"); sequenceRow.className = "photo-sequence-row";
             const title = document.createElement("h3"); title.textContent = "Photo " + (index + 1) + ": " + (photo.title || photo.file);
             const sequenceActions = document.createElement("div"); sequenceActions.className = "photo-sequence-actions";
             const moveUp = document.createElement("button");
             moveUp.type = "button"; moveUp.textContent = "↑ Move up"; moveUp.disabled = index === 0;
+            moveUp.dataset.moveDirection = "-1";
             moveUp.setAttribute("aria-label", "Move photo " + (index + 1) + " up");
             moveUp.addEventListener("click", () => reorderPhoto(data, index, -1));
             const moveDown = document.createElement("button");
             moveDown.type = "button"; moveDown.textContent = "↓ Move down"; moveDown.disabled = index === data.photos.length - 1;
+            moveDown.dataset.moveDirection = "1";
             moveDown.setAttribute("aria-label", "Move photo " + (index + 1) + " down");
             moveDown.addEventListener("click", () => reorderPhoto(data, index, 1));
             sequenceActions.append(moveUp, moveDown);

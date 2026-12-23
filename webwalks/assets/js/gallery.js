@@ -1,3 +1,10 @@
+const galleryScriptUrl = document.currentScript && document.currentScript.src;
+if (galleryScriptUrl) {
+	const mediaPlayer = document.createElement("script");
+	mediaPlayer.src = new URL("../../../assets/js/media-player.js?v=1", galleryScriptUrl).href;
+	document.head.append(mediaPlayer);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 	const dlg = document.querySelector("#gallery-viewer");
 	if (!dlg) return;

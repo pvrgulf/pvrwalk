@@ -3,7 +3,7 @@
   "description": "A sleeping bear carved from wood and included in the children's fairy walks",
   "cover": "sleeping bear.jpg",
   "category": "Garden Features",
-  "_needsReview": false,
+  "_needsReview": true,
   "photos": [
     {
       "file": "sleeping bear.jpg",
@@ -11,6 +11,14 @@
       "alt": "Sleeping bear",
       "description": "",
       "_fileStamp": "210600:1793707084000000000"
+    },
+    {
+      "file": "44786ff7-adb4-46bf-be06-e6569286ffe3.JPEG",
+      "title": "44786ff7 adb4 46bf be06 e6569286ffe3",
+      "alt": "44786ff7 adb4 46bf be06 e6569286ffe3",
+      "description": "",
+      "_fileStamp": "1303935:1793650374702723400"
     }
-  ]
+  ],
+  "_maintenanceStatus": "photos-changed"
 }

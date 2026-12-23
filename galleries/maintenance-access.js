@@ -17,7 +17,7 @@
         if (isLocalComputer) {
             maintenancePage.hidden = false;
             const app = document.createElement("script");
-            app.src = "maintenance.js?v=3";
+            app.src = "maintenance.js?v=4";
             document.body.append(app);
         } else if (message) {
             message.hidden = false;

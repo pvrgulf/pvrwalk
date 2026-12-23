@@ -1,0 +1,24 @@
+{
+  "title": "The Heat Exchanger",
+  "description": "",
+  "category": "Garden Features",
+  "cover": "IMG_0393.jpeg",
+  "_needsReview": true,
+  "photos": [
+    {
+      "file": "IMG_0393.jpeg",
+      "title": "Img 0393",
+      "alt": "Img 0393",
+      "description": "",
+      "_fileStamp": "1926934:1794471534016473100"
+    },
+    {
+      "file": "IMG_0394.jpeg",
+      "title": "Img 0394",
+      "alt": "Img 0394",
+      "description": "",
+      "_fileStamp": "1514957:1794471559607491800"
+    }
+  ],
+  "_maintenanceStatus": "new"
+}

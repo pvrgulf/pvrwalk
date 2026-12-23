@@ -29,6 +29,17 @@ Copy new photos into the gallery folder or remove photos from it, then run
 build-galleries.bat. New photos are added to gallery.json with suggested names
 and marked for review in Gallery Maintenance.
 
+ADD A VIDEO TO A GALLERY
+Copy an MP4, WebM or Ogg video into the gallery folder. Add a "videos" list
+to gallery.json alongside "photos", with one entry per video, for example:
+
+"videos": [
+  {"file": "garden-walk.mp4", "title": "A walk through the garden", "description": ""}
+]
+
+Run build-galleries.bat. The gallery page will show a video card that opens
+the shared browser video player. The video files stay in the gallery folder.
+
 The folder name determines the gallery's folder and web address. Use a short
 folder name with letters, numbers and hyphens. The name visitors see is a
 separate setting and can be changed in Gallery Maintenance.

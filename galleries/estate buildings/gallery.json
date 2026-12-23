@@ -2,9 +2,30 @@
   "title": "Estate Buildings",
   "description": "The buildings that mark the past and the present of the Cambo Estate.",
   "category": "Garden Features",
-  "cover": "Cambo House.JPEG",
+  "cover": "Visitor Centre-1.jpg",
   "_needsReview": false,
   "photos": [
+    {
+      "file": "Visitor Centre-1.jpg",
+      "title": "Visitor centre 1",
+      "alt": "Visitor centre 1",
+      "description": "The Centre has a Café and Shop, and is where tickets can be bought to enter the walled garden.\nIt is also the initial gathering spot for the Monday Walking Group. ",
+      "_fileStamp": "241810:1793746077009284100"
+    },
+    {
+      "file": "Visitor Centre-2.jpg",
+      "title": "Visitor centre 2",
+      "alt": "Visitor centre 2",
+      "description": "",
+      "_fileStamp": "1480839:1793649883671001000"
+    },
+    {
+      "file": "Cambo House.JPEG",
+      "title": "Cambo house",
+      "alt": "Cambo house",
+      "description": "The main house is used as an events venue, and has bedrooms that can be booked online. ",
+      "_fileStamp": "1916947:1796766768000000000"
+    },
     {
       "file": "Cambo House-2.jpg",
       "title": "Cambo house 2",
@@ -13,25 +34,11 @@
       "_fileStamp": "519675:1796766770000000000"
     },
     {
-      "file": "Cambo House.JPEG",
-      "title": "Cambo house",
-      "alt": "Cambo house",
-      "description": "",
-      "_fileStamp": "1916947:1796766768000000000"
-    },
-    {
-      "file": "Cambo House.jpg",
-      "title": "Cambo house",
-      "alt": "Cambo house",
-      "description": "",
-      "_fileStamp": "54860:1794992692000000000"
-    },
-    {
-      "file": "Coachouse.png",
-      "title": "Coachouse",
-      "alt": "Coachouse",
-      "description": "",
-      "_fileStamp": "149108:1788990654000000000"
+      "file": "Curling Hut.JPEG",
+      "title": "Curling hut",
+      "alt": "Curling hut",
+      "description": "Alongside the tennis court, which was originally a curling pond, is the Curling Hut where the curling stones were stored. The Curling Hut is open to view.",
+      "_fileStamp": "1835114:1794472730000000000"
     },
     {
       "file": "Curling Hut (2).JPEG",
@@ -41,11 +48,25 @@
       "_fileStamp": "1736718:1796766770000000000"
     },
     {
-      "file": "Curling Hut.JPEG",
-      "title": "Curling hut",
-      "alt": "Curling hut",
+      "file": "Mausoleum.jpg",
+      "title": "Mausoleum",
+      "alt": "Mausoleum",
+      "description": "The Mausoleum was built in 1821 as the burial chamber for the Erskine family. It is a stone-slabbed-vaulted chamber flanked by columbaria, ashlar front with arched entrance and pediment.",
+      "_fileStamp": "163591:1793320216000000000"
+    },
+    {
+      "file": "Mausoleum-2.jpg",
+      "title": "Mausoleum 2",
+      "alt": "Mausoleum 2",
       "description": "",
-      "_fileStamp": "1835114:1794472730000000000"
+      "_fileStamp": "146257:1793320684000000000"
+    },
+    {
+      "file": "Coachouse.png",
+      "title": "Coachouse",
+      "alt": "Coachouse",
+      "description": "",
+      "_fileStamp": "149108:1788990654000000000"
     },
     {
       "file": "Gas works.jpeg",
@@ -65,29 +86,8 @@
       "file": "Japanese tea house - 2.jpg",
       "title": "Japanese tea house 2",
       "alt": "Japanese tea house 2",
-      "description": "",
+      "description": "Situated in the Walled Garden, the Japanese Tea House is due for significant development during 2027.",
       "_fileStamp": "107335:1793790388000000000"
-    },
-    {
-      "file": "Kingsbarns Clubhouse.jpeg",
-      "title": "Kingsbarns clubhouse",
-      "alt": "Kingsbarns clubhouse",
-      "description": "",
-      "_fileStamp": "551009:1794472640000000000"
-    },
-    {
-      "file": "Mausoleum-2.jpg",
-      "title": "Mausoleum 2",
-      "alt": "Mausoleum 2",
-      "description": "",
-      "_fileStamp": "146257:1793320684000000000"
-    },
-    {
-      "file": "Mausoleum.jpg",
-      "title": "Mausoleum",
-      "alt": "Mausoleum",
-      "description": "",
-      "_fileStamp": "163591:1793320216000000000"
     },
     {
       "file": "Store.JPEG",
@@ -95,6 +95,13 @@
       "alt": "Store",
       "description": "",
       "_fileStamp": "2294705:1796766772000000000"
+    },
+    {
+      "file": "Kingsbarns Clubhouse.jpeg",
+      "title": "Kingsbarns clubhouse",
+      "alt": "Kingsbarns clubhouse",
+      "description": "Kingsbarns Golf Course is situated on land which is part of the Cambo Estate.",
+      "_fileStamp": "551009:1794472640000000000"
     }
   ]
 }

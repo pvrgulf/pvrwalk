@@ -3,7 +3,7 @@
   "description": "These pigs are kept in the gardens, and make short work of any apples thrown their way.",
   "category": "Wildlife",
   "cover": "Cute Pigs!.jpg",
-  "_needsReview": false,
+  "_needsReview": true,
   "photos": [
     {
       "file": "Cute Pigs!.jpg",
@@ -67,6 +67,28 @@
       "alt": "Pigs",
       "description": "",
       "_fileStamp": "1992626:1796251604000000000"
+    },
+    {
+      "file": "Piggies.jpg",
+      "title": "Piggies",
+      "alt": "Piggies",
+      "description": "",
+      "_fileStamp": "95125:1794427527063771200"
+    },
+    {
+      "file": "Pinky & Perky.jpeg",
+      "title": "Pinky & perky",
+      "alt": "Pinky & perky",
+      "description": "",
+      "_fileStamp": "2221244:1794471228064587300"
+    },
+    {
+      "file": "WhatsApp Image 2026-10-12 at 10.46.07.jpeg",
+      "title": "Whatsapp image 2026 10 12 at 10.46.07",
+      "alt": "Whatsapp image 2026 10 12 at 10.46.07",
+      "description": "",
+      "_fileStamp": "926564:1793652265017075400"
     }
-  ]
+  ],
+  "_maintenanceStatus": "photos-changed"
 }

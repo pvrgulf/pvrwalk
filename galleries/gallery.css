@@ -176,6 +176,34 @@ body {
 	background: #e5e2dc;
 }
 
+.gallery-video-preview {
+	display: grid;
+	min-height: 140px;
+	aspect-ratio: 4 / 3;
+	place-content: center;
+	justify-items: center;
+	gap: .45rem;
+	background: linear-gradient(145deg, #263d2b, #101810);
+	color: #fff;
+}
+
+.gallery-video-preview > span {
+	display: grid;
+	width: 54px;
+	height: 54px;
+	place-items: center;
+	padding-left: 3px;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+	font-size: 1.5rem;
+}
+
+.gallery-video-preview small {
+	font-size: .75rem;
+	font-weight: 700;
+	letter-spacing: .12em;
+}
+
 .photo-caption {
 	display: block;
 	padding: 9px 10px 11px;

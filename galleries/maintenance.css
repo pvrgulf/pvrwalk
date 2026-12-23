@@ -31,6 +31,7 @@
 .maintenance-fields input,.maintenance-fields textarea,.maintenance-fields select { width:100%; padding:.55rem; border:1px solid #aaa; border-radius:4px; font:inherit; }
 .maintenance-fields textarea { min-height:4rem; resize:vertical; }
 .maintenance-photo { margin-top:1rem; }
+.maintenance-photo:focus-within { outline:3px solid #d39200; outline-offset:.35rem; border-radius:6px; }
 .photo-sequence-row { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin:.6rem 0; }
 .photo-sequence-row h3 { margin:0; }
 .photo-sequence-actions { flex-direction:column; }

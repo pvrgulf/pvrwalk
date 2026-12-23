@@ -19,6 +19,7 @@ THUMBNAIL_FOLDER = "thumbnails"
 THUMBNAIL_WIDTH = 480
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+VIDEO_EXTENSIONS = {".mp4", ".webm", ".ogv"}
 
 GENERATED_MARKER = "<!-- CAMBO-WALKS-GENERATED-GALLERY -->"
 MAINTENANCE_INDEX = GALLERY_ROOT / "maintenance-index.json"
@@ -313,6 +314,32 @@ def gallery_page(folder, photos, settings, gallery_data):
         </a>
         """)
 
+    for video in gallery_data.get("videos", []):
+        if not isinstance(video, dict):
+            continue
+        filename = video.get("file", "")
+        video_path = folder / filename if isinstance(filename, str) else None
+        if (not isinstance(filename, str) or not filename or Path(filename).name != filename or video_path is None
+                or Path(filename).suffix.lower() not in VIDEO_EXTENSIONS or not video_path.is_file()):
+            continue
+        caption = video.get("title")
+        caption = caption.strip() if isinstance(caption, str) and caption.strip() else caption_from_filename(filename)
+        photo_description = video.get("description", "")
+        photo_description = photo_description if isinstance(photo_description, str) else ""
+        video_url = relative_url(Path(filename))
+        cards.append(f"""
+        <a class="gallery-photo gallery-video"
+           href="{video_url}"
+           data-media-player="video"
+           data-media-title="{escape(caption, quote=True)}">
+
+            <span class="gallery-video-preview" aria-hidden="true"><span>▶</span><small>VIDEO</small></span>
+            <span class="photo-caption">{escape(caption)}</span>
+            {f'<small class="photo-description">{escape(photo_description)}</small>' if photo_description else ''}
+
+        </a>
+        """)
+
     description_html = (
         f'<p class="gallery-description">{escape(description)}</p>'
         if description else ""
@@ -405,8 +432,16 @@ def main_gallery_page(galleries):
             cover_photo = next((photo for photo in photos if photo.name == data.get("cover")), photos[0])
             thumbnail = Path(folder.name) / THUMBNAIL_FOLDER / cover_photo.name
             photo_count = len(photos)
-            photo_label = "photo" if photo_count == 1 else "photos"
-            count_html = f'<small class="gallery-photo-count">{photo_count} {photo_label}</small>'
+            video_count = len(data.get("videos", [])) if isinstance(data.get("videos", []), list) else 0
+            if video_count:
+                counts = []
+                if photo_count:
+                    counts.append(f'{photo_count} {"photo" if photo_count == 1 else "photos"}')
+                counts.append(f'{video_count} {"video" if video_count == 1 else "videos"}')
+                count_html = f'<small class="gallery-photo-count">{" · ".join(counts)}</small>'
+            else:
+                photo_label = "photo" if photo_count == 1 else "photos"
+                count_html = f'<small class="gallery-photo-count">{photo_count} {photo_label}</small>'
             description_html = f'<small class="gallery-description">{escape(data.get("description", ""))}</small>' if data.get("description") else ""
             cards.append(f"""
         <a class="gallery-card"
@@ -435,6 +470,7 @@ def main_gallery_page(galleries):
     <title>Garden Galleries — Cambo Walks</title>
 
     <link rel="stylesheet" href="gallery.css?v=7">
+    <script defer src="../assets/js/media-player.js?v=1"></script>
 </head>
 
 <body>
